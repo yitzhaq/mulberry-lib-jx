@@ -59,29 +59,33 @@ JXPGMessageDirector::BuildWindow()
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 500,210, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(500),JXWindow::ScaleLayout(210), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXScrollbarSet* scrollbarSet =
         new JXScrollbarSet(window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 0,0, 500,170);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(0),JXWidget::ScaleLayout(0), JXWidget::ScaleLayoutSpan(0,500),JXWidget::ScaleLayoutSpan(0,170));
     assert( scrollbarSet != NULL );
 
     itsSaveButton =
         new JXTextButton(JGetString("itsSaveButton::JXPGMessageDirector::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedBottom, 100,180, 60,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(100),JXWidget::ScaleLayout(180), JXWidget::ScaleLayoutSpan(100,60),JXWidget::ScaleLayoutSpan(180,20));
     assert( itsSaveButton != NULL );
 
     itsCloseButton =
         new JXTextButton(JGetString("itsCloseButton::JXPGMessageDirector::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedBottom, 180,180, 60,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(180),JXWidget::ScaleLayout(180), JXWidget::ScaleLayoutSpan(180,60),JXWidget::ScaleLayoutSpan(180,20));
     assert( itsCloseButton != NULL );
     itsCloseButton->SetShortcuts(JGetString("itsCloseButton::JXPGMessageDirector::shortcuts::JXLayout"));
 
     itsPrintButton =
         new JXTextButton(JGetString("itsPrintButton::JXPGMessageDirector::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedBottom, 20,180, 60,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(180), JXWidget::ScaleLayoutSpan(20,60),JXWidget::ScaleLayoutSpan(180,20));
     assert( itsPrintButton != NULL );
 
 // end JXLayout

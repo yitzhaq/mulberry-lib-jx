@@ -62,45 +62,52 @@ JXMacWinPrefsDialog::BuildWindow()
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 350,200, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(350),JXWindow::ScaleLayout(200), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXTextButton* okButton =
         new JXTextButton(JGetString("okButton::JXMacWinPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 209,169, 62,22);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(209),JXWidget::ScaleLayout(169), JXWidget::ScaleLayoutSpan(209,62),JXWidget::ScaleLayoutSpan(169,22));
     assert( okButton != NULL );
     okButton->SetShortcuts(JGetString("okButton::JXMacWinPrefsDialog::shortcuts::JXLayout"));
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXMacWinPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 80,170, 60,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(80),JXWidget::ScaleLayout(170), JXWidget::ScaleLayoutSpan(80,60),JXWidget::ScaleLayoutSpan(170,20));
     assert( cancelButton != NULL );
 
     itsMacStyleCB =
         new JXTextCheckbox(JGetString("itsMacStyleCB::JXMacWinPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,20, 320,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(20,320),JXWidget::ScaleLayoutSpan(20,20));
     assert( itsMacStyleCB != NULL );
 
     itsHomeEndCB =
         new JXTextCheckbox(JGetString("itsHomeEndCB::JXMacWinPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,70, 320,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(70), JXWidget::ScaleLayoutSpan(20,320),JXWidget::ScaleLayoutSpan(70,20));
     assert( itsHomeEndCB != NULL );
 
     JXStaticText* obj1_JXLayout =
         new JXStaticText(JGetString("obj1_JXLayout::JXMacWinPrefsDialog::JXLayout"), window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 40,40, 300,20);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(40),JXWidget::ScaleLayout(40), JXWidget::ScaleLayoutSpan(40,300),JXWidget::ScaleLayoutSpan(40,20));
     assert( obj1_JXLayout != NULL );
     obj1_JXLayout->SetFontSize(10);
 
     itsScrollCaretCB =
         new JXTextCheckbox(JGetString("itsScrollCaretCB::JXMacWinPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,100, 320,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(100), JXWidget::ScaleLayoutSpan(20,320),JXWidget::ScaleLayoutSpan(100,20));
     assert( itsScrollCaretCB != NULL );
 
     itsCopyWhenSelectCB =
         new JXTextCheckbox(JGetString("itsCopyWhenSelectCB::JXMacWinPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,130, 320,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(130), JXWidget::ScaleLayoutSpan(20,320),JXWidget::ScaleLayoutSpan(130,20));
     assert( itsCopyWhenSelectCB != NULL );
 
 // end JXLayout

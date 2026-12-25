@@ -50,23 +50,26 @@ JXAcceptLicenseDialog::BuildWindow()
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 510,570, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(510),JXWindow::ScaleLayout(570), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXTextButton* noButton =
         new JXTextButton(JGetString("noButton::JXAcceptLicenseDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedBottom, 310,540, 100,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(310),JXWidget::ScaleLayout(540), JXWidget::ScaleLayoutSpan(310,100),JXWidget::ScaleLayoutSpan(540,20));
     assert( noButton != NULL );
 
     JXTextButton* yesButton =
         new JXTextButton(JGetString("yesButton::JXAcceptLicenseDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedBottom, 100,540, 100,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(100),JXWidget::ScaleLayout(540), JXWidget::ScaleLayoutSpan(100,100),JXWidget::ScaleLayoutSpan(540,20));
     assert( yesButton != NULL );
 
     JXScrollbarSet* scrollbarSet =
         new JXScrollbarSet(window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 20,20, 470,500);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(20,470),JXWidget::ScaleLayoutSpan(20,500));
     assert( scrollbarSet != NULL );
 
 // end JXLayout

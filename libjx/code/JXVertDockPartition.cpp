@@ -526,7 +526,7 @@ JXVertDockPartition::SplitHoriz
 		JXContainer* encl = GetCompartment(index);
 		assert( encl != NULL );
 
-		const JCoordinate w = encl->GetApertureWidth() - kDragRegionSize;
+		const JCoordinate w = encl->GetApertureWidth() - GetDragRegionSize();
 		if (w < 2*JXDockWidget::kDefaultMinSize)
 			{
 			return kJFalse;
@@ -615,7 +615,7 @@ JPoint
 JXVertDockPartition::CalcMinSize()
 {
 	JCoordinate minWidth  = JXDockWidget::kDefaultMinSize;
-	JCoordinate minHeight = kDragRegionSize * (GetCompartmentCount()-1);
+	JCoordinate minHeight = GetDragRegionSize() * (GetCompartmentCount()-1);
 
 	const JSize count = itsDockList->GetElementCount();
 	for (JIndex i=1; i<=count; i++)

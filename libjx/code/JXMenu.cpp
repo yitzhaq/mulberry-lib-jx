@@ -397,13 +397,13 @@ JXMenu::UpdateTitleGeometry()
 		{
 		if (w > 0)
 			{
-			w += kImageTextBufferWidth;
+			w += ScaleLayout(kImageTextBufferWidth);
 			}
 		w += itsTitleImage->GetWidth();
 		}
 	if (w > 0)
 		{
-		w += kTitleExtraWidth;
+		w += ScaleLayout(kTitleExtraWidth);
 		}
 	AdjustAppearance(w);
 	Refresh();
@@ -954,7 +954,7 @@ JXMenu::AdjustAppearance
 	if (itsOwner == NULL && itsMenuBar == NULL)
 		{
 		SetBorderWidth(kJXDefaultBorderWidth);
-		w += kTotalArrowWidth + 2*kJXDefaultBorderWidth;
+		w += ScaleLayout(kTotalArrowWidth) + 2*kJXDefaultBorderWidth;
 		}
 	else
 		{
@@ -963,7 +963,7 @@ JXMenu::AdjustAppearance
 
 	if (w <= 0)
 		{
-		w = kTitleExtraWidth;
+		w = ScaleLayout(kTitleExtraWidth);
 		}
 
 	const JCoordinate dw = w - GetFrameWidth();
@@ -1171,23 +1171,27 @@ JXMenu::Draw
 	JRect r = bounds;
 	if (borderWidth > 0)
 		{
+		const JCoordinate totalArrowWidth = ScaleLayout(kTotalArrowWidth);
+		const JCoordinate arrowWidth      = ScaleLayout(kArrowWidth);
+		const JCoordinate arrowHalfHeight = ScaleLayout(kArrowHalfHeight);
+
 		JRect ra  = bounds;
-		ra.top    = bounds.ycenter() - kArrowHalfHeight;
-		ra.bottom = ra.top + 2*kArrowHalfHeight;
+		ra.top    = bounds.ycenter() - arrowHalfHeight;
+		ra.bottom = ra.top + 2*arrowHalfHeight;
 
 		if (itsArrowPosition == kArrowAtRight)
 			{
-			ra.left  = bounds.right - (kTotalArrowWidth + kArrowWidth)/2;
-			ra.right = ra.left + kArrowWidth;
-			r.right -= kTotalArrowWidth;
+			ra.left  = bounds.right - (totalArrowWidth + arrowWidth)/2;
+			ra.right = ra.left + arrowWidth;
+			r.right -= totalArrowWidth;
 			ra.left++;
 			}
 		else
 			{
 			assert( itsArrowPosition == kArrowAtLeft );
-			ra.right = bounds.left + (kTotalArrowWidth + kArrowWidth)/2;
-			ra.left  = ra.right - kArrowWidth;
-			r.left  += kTotalArrowWidth;
+			ra.right = bounds.left + (totalArrowWidth + arrowWidth)/2;
+			ra.left  = ra.right - arrowWidth;
+			r.left  += totalArrowWidth;
 			ra.right--;
 			}
 
@@ -1207,13 +1211,13 @@ JXMenu::Draw
 
 	p.SetClipRect(r);
 
-	r.left += kTitleExtraWidth/2;
+	r.left += ScaleLayout(kTitleExtraWidth/2);
 	if (itsTitleImage != NULL)
 		{
 		JRect ir = r;
 		ir.right = ir.left + itsTitleImage->GetWidth();
 		p.Image(*itsTitleImage, itsTitleImage->GetBounds(), ir);
-		r.left = ir.right + kImageTextBufferWidth;
+		r.left = ir.right + ScaleLayout(kImageTextBufferWidth);
 		}
 	if (!itsTitle.IsEmpty())
 		{

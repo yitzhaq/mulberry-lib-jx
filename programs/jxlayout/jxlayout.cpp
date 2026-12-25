@@ -169,6 +169,7 @@ JBoolean ParseGravity(const JString& gravity, JString* hSizing, JString* vSizing
 void GetTempVarName(const JCharacter* tagName, JString* varName,
 					const JPtrArray<JString>& objNames);
 JBoolean GetEnclosure(const JArray<JRect>& rectList, const JIndex rectIndex, JIndex* enclIndex);
+void PrintScaledPosition(ostream& output, const JCoordinate enclStart, const JCoordinate localStart);
 JBoolean GetConstructor(const JString& flClass, const JString& flType,
 						JString* label, JString* className, JString* argList);
 JBoolean SplitClassNameAndArgs(const JString& str, JString* className, JString* args);
@@ -605,7 +606,8 @@ JIndex i;
 		topEnclVarName = kDefTopEnclVarName;
 
 		output << "    JXWindow* window = new JXWindow(this, ";
-		output << formWidth << ',' << formHeight;
+		output << "JXWindow::ScaleLayout(" << formWidth << "),";
+		output << "JXWindow::ScaleLayout(" << formHeight << ')';
 		if (!windowConstrArgs.IsEmpty())
 			{
 			output << ", ";
@@ -828,11 +830,13 @@ JIndex i;
 		JIndex enclIndex;
 		JString enclName;
 		JRect localFrame = frame;
+		JPoint enclTopLeft(0,0);
 		if (GetEnclosure(rectList, objCount, &enclIndex))
 			{
 			enclName = *(objNames->NthElement(enclIndex));
 			const JRect enclFrame = rectList.GetElement(enclIndex);
-			localFrame.Shift(-enclFrame.topLeft());
+			enclTopLeft = enclFrame.topLeft();
+			localFrame.Shift(-enclTopLeft);
 			}
 		else
 			{
@@ -936,8 +940,14 @@ JIndex i;
 		hSizing.Print(output);
 		output << ", JXWidget::";
 		vSizing.Print(output);
-		output << ", " << localFrame.left << ',' << localFrame.top << ", ";
-		output << localFrame.width() << ',' << localFrame.height() << ");" << endl;
+		output << ',' << endl;
+		output << "                    ";
+		PrintScaledPosition(output, enclTopLeft.x, localFrame.left);
+		output << ',';
+		PrintScaledPosition(output, enclTopLeft.y, localFrame.top);
+		output << ", ";
+		output << "JXWidget::ScaleLayoutSpan(" << frame.left << ',' << frame.width() << "),";
+		output << "JXWidget::ScaleLayoutSpan(" << frame.top << ',' << frame.height() << "));" << endl;
 
 		output << "    assert( ";
 		varName->Print(output);
@@ -1218,6 +1228,35 @@ GetEnclosure
 			}
 		}
 	return found;
+}
+
+/******************************************************************************
+ PrintScaledPosition
+
+	Prints the code for a position local to an enclosure that starts at
+	enclStart in the form.  Every object in a form is placed on one grid:
+	the scaled distance between the enclosure's start and the object's
+	start in the form, so that nested objects line up with the rest at any
+	layout scale.
+
+ ******************************************************************************/
+
+void
+PrintScaledPosition
+	(
+	ostream&			output,
+	const JCoordinate	enclStart,
+	const JCoordinate	localStart
+	)
+{
+	if (enclStart == 0)
+		{
+		output << "JXWidget::ScaleLayout(" << localStart << ')';
+		}
+	else
+		{
+		output << "JXWidget::ScaleLayoutSpan(" << enclStart << ',' << localStart << ')';
+		}
 }
 
 /******************************************************************************

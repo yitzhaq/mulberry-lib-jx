@@ -35,7 +35,7 @@ JXSlider::JXSlider
 	const JCoordinate	h
 	)
 	:
-	JXSliderBase(kThumbHalfSize + kJXDefaultBorderWidth,
+	JXSliderBase(ScaleLayout(kThumbHalfSize) + kJXDefaultBorderWidth,
 				 enclosure, hSizing, vSizing, x,y, w,h)
 {
 }
@@ -65,22 +65,24 @@ JXSlider::Draw
 	JRect rTrack       = bounds;
 	JRect rThumb       = bounds;
 
-	const JCoordinate thumbPosition = GetThumbPosition();
+	const JCoordinate thumbPosition  = GetThumbPosition();
+	const JCoordinate thumbHalfSize  = ScaleLayout(kThumbHalfSize);
+	const JCoordinate trackHalfWidth = ScaleLayout(kTrackHalfWidth);
 	if (GetOrientation() == kHorizontal)
 		{
-		rTrack.top    = bounds.ycenter() - kTrackHalfWidth;
-		rTrack.bottom = bounds.ycenter() + kTrackHalfWidth;
+		rTrack.top    = bounds.ycenter() - trackHalfWidth;
+		rTrack.bottom = bounds.ycenter() + trackHalfWidth;
 
-		rThumb.left   = thumbPosition - kThumbHalfSize;
-		rThumb.right  = thumbPosition + kThumbHalfSize;
+		rThumb.left   = thumbPosition - thumbHalfSize;
+		rThumb.right  = thumbPosition + thumbHalfSize;
 		}
 	else
 		{
-		rTrack.left   = bounds.xcenter() - kTrackHalfWidth;
-		rTrack.right  = bounds.xcenter() + kTrackHalfWidth;
+		rTrack.left   = bounds.xcenter() - trackHalfWidth;
+		rTrack.right  = bounds.xcenter() + trackHalfWidth;
 
-		rThumb.top    = thumbPosition - kThumbHalfSize;
-		rThumb.bottom = thumbPosition + kThumbHalfSize;
+		rThumb.top    = thumbPosition - thumbHalfSize;
+		rThumb.bottom = thumbPosition + thumbHalfSize;
 		}
 
 	JXDrawDownFrame(p, rTrack, kJXDefaultBorderWidth, kJTrue,

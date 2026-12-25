@@ -192,8 +192,10 @@ JXTextCheckbox::Draw
 
 	// draw button
 
-	const JRect boxRect(y - kBoxHalfHeight, kMarginWidth,
-						y + kBoxHalfHeight, kMarginWidth + kBoxHeight);
+	const JCoordinate boxHalfHeight = ScaleLayout(kBoxHalfHeight);
+	const JCoordinate boxLeft       = ScaleLayout(kMarginWidth);
+	const JRect boxRect(y - boxHalfHeight, boxLeft,
+						y + boxHalfHeight, boxLeft + 2*boxHalfHeight);
 	const JBoolean drawChecked = DrawChecked();
 	const JBoolean isActive    = IsActive();
 	if (drawChecked && isActive)
@@ -226,7 +228,7 @@ JXTextCheckbox::Draw
 	// draw text
 
 	JRect textRect  = bounds;
-	textRect.left  += 2*kMarginWidth + kBoxHeight;
+	textRect.left  += ScaleLayout(2*kMarginWidth + kBoxHeight);
 	p.SetFont(itsFontName, itsFontSize, itsFontStyle);
 	p.String(textRect.left, textRect.top, itsLabel, itsULIndex,
 			 textRect.width(), JPainter::kHAlignLeft,

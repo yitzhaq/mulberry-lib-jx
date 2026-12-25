@@ -93,7 +93,7 @@ JXImageMenuTable::TableDrawCell
 	if (itsHasCheckboxesFlag)
 		{
 		JRect boxRect = rect;
-		boxRect.right = boxRect.left + JXMenuTable::kCheckboxColWidth;
+		boxRect.right = boxRect.left + ScaleLayout(JXMenuTable::kCheckboxColWidth);
 		DrawCheckbox(p, itemIndex, boxRect);
 		rect.left = boxRect.right;
 		}
@@ -101,7 +101,7 @@ JXImageMenuTable::TableDrawCell
 	if (itsHasSubmenusFlag)
 		{
 		JRect arrowRect = rect;
-		arrowRect.left  = arrowRect.right - JXMenuTable::kSubmenuColWidth;
+		arrowRect.left  = arrowRect.right - ScaleLayout(JXMenuTable::kSubmenuColWidth);
 		DrawSubmenuIndicator(p, itemIndex, arrowRect, hilight);
 		rect.right = arrowRect.left;
 		}

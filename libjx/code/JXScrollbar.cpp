@@ -198,9 +198,9 @@ JXScrollbar::DrawHoriz
 	JCoordinate thumbLength =
 //		availLength - (itsMaxValue - kMinValue + kScaleThumbShrink-1)/kScaleThumbShrink;
 		(itsPageStepSize * availLength) / (itsMaxValue + itsPageStepSize - kMinValue);
-	if (thumbLength < kMinThumbLength)
+	if (thumbLength < ScaleLayout(kMinThumbLength))
 		{
-		thumbLength = kMinThumbLength;
+		thumbLength = ScaleLayout(kMinThumbLength);
 		}
 	const JCoordinate minThumbLoc = bounds.left + arrowWidth;
 	const JCoordinate maxThumbLoc = bounds.right - arrowWidth - thumbLength;
@@ -307,9 +307,9 @@ JXScrollbar::DrawVert
 	JCoordinate thumbLength =
 //		availLength - (itsMaxValue - kMinValue + kScaleThumbShrink-1)/kScaleThumbShrink;
 		(itsPageStepSize * availLength) / (itsMaxValue + itsPageStepSize - kMinValue);
-	if (thumbLength < kMinThumbLength)
+	if (thumbLength < ScaleLayout(kMinThumbLength))
 		{
-		thumbLength = kMinThumbLength;
+		thumbLength = ScaleLayout(kMinThumbLength);
 		}
 	const JCoordinate minThumbLoc = bounds.top + arrowHeight;
 	const JCoordinate maxThumbLoc = bounds.bottom - arrowHeight - thumbLength;

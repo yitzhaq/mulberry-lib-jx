@@ -55,6 +55,7 @@
 #include <JXWDManager.h>
 #include <JXCursor.h>
 #include <jXGlobals.h>
+#include <jXConstants.h>
 #include <jXKeysym.h>
 #include <X11/Xutil.h>
 #include <X11/cursorfont.h>
@@ -170,6 +171,13 @@ JXDisplay::JXDisplay
 
 	itsFontManager = new JXFontManager(this, itsColormap);
 	assert( itsFontManager != NULL );
+
+#ifdef _J_USE_XFT
+	if ((JXGetApplication())->GetDisplayCount() == 0)
+		{
+		JXContainer::SetLayoutScale(itsFontManager->GetResolution() / kJXLayoutResolution);
+		}
+#endif
 
 	itsSelectionManager = new JXSelectionManager(this);
 	assert( itsSelectionManager != NULL );

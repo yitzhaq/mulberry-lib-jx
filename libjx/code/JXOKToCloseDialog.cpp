@@ -65,35 +65,40 @@ JXOKToCloseDialog::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 330,110, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(330),JXWindow::ScaleLayout(110), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXTextButton* saveButton =
         new JXTextButton(JGetString("saveButton::JXOKToCloseDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedBottom, 249,79, 62,22);
+                    JXWidget::kFixedRight, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(249),JXWidget::ScaleLayout(79), JXWidget::ScaleLayoutSpan(249,62),JXWidget::ScaleLayoutSpan(79,22));
     assert( saveButton != NULL );
     saveButton->SetShortcuts(JGetString("saveButton::JXOKToCloseDialog::shortcuts::JXLayout"));
 
     itsDiscardButton =
         new JXTextButton(JGetString("itsDiscardButton::JXOKToCloseDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedBottom, 50,80, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(50),JXWidget::ScaleLayout(80), JXWidget::ScaleLayoutSpan(50,80),JXWidget::ScaleLayoutSpan(80,20));
     assert( itsDiscardButton != NULL );
     itsDiscardButton->SetShortcuts(JGetString("itsDiscardButton::JXOKToCloseDialog::shortcuts::JXLayout"));
 
     JXStaticText* text =
         new JXStaticText(JGetString("text::JXOKToCloseDialog::JXLayout"), window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 60,20, 250,50);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(60),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(60,250),JXWidget::ScaleLayoutSpan(20,50));
     assert( text != NULL );
 
     JXImageWidget* icon =
         new JXImageWidget(window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,20, 40,40);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(20,40),JXWidget::ScaleLayoutSpan(20,40));
     assert( icon != NULL );
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXOKToCloseDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedBottom, 170,80, 60,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(170),JXWidget::ScaleLayout(80), JXWidget::ScaleLayoutSpan(170,60),JXWidget::ScaleLayoutSpan(80,20));
     assert( cancelButton != NULL );
 
 // end JXLayout

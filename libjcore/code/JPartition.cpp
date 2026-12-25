@@ -43,8 +43,6 @@
 #include <jStreamUtil.h>
 #include <jAssert.h>
 
-const JCoordinate kDragRegionHalfSize = JPartition::kDragRegionSize/2;
-
 const JFileVersion kCurrentGeometryDataVersion = 1;
 const JCharacter kGeometryDataEndDelimiter     = '\1';
 
@@ -61,14 +59,20 @@ const JCharacter kGeometryDataEndDelimiter     = '\1';
 
 	Specify elasticIndex=0 if you want all compartments to be elastic.
 
+	'dragRegionSize' is the width of the region between compartments.  It
+	should be odd so the user can find the midpoint.
+
  ******************************************************************************/
 
 JPartition::JPartition
 	(
 	const JArray<JCoordinate>&	sizes,
 	const JIndex				elasticIndex,
-	const JArray<JCoordinate>&	minSizes
+	const JArray<JCoordinate>&	minSizes,
+	const JCoordinate			dragRegionSize
 	)
+	:
+	itsDragRegionSize(dragRegionSize)
 {
 	const JSize compartmentCount = sizes.GetElementCount();
 	assert( compartmentCount == minSizes.GetElementCount() );
@@ -172,7 +176,7 @@ JPartition::GetMinTotalSize()
 {
 	const JSize compartmentCount = GetCompartmentCount();
 
-	JCoordinate minSize = kDragRegionSize * (compartmentCount-1);
+	JCoordinate minSize = itsDragRegionSize * (compartmentCount-1);
 	for (JIndex i=1; i<=compartmentCount; i++)
 		{
 		minSize += GetMinCompartmentSize(i);
@@ -201,7 +205,7 @@ JPartition::FindCompartment
 	const JSize compartmentCount = GetCompartmentCount();
 	for (JIndex i=1; i<compartmentCount; i++)
 		{
-		position += GetCompartmentSize(i) + kDragRegionSize;
+		position += GetCompartmentSize(i) + itsDragRegionSize;
 		if (coord <= position)
 			{
 			*index = i;
@@ -233,15 +237,15 @@ JPartition::InsertCompartment
 	JArray<JCoordinate> newSizes;
 	JCoordinate trueSize;
 	if (CreateSpace(*itsSizes, *itsMinSizes, itsElasticIndex,
-					reqSize + kDragRegionSize, minSize + kDragRegionSize,
+					reqSize + itsDragRegionSize, minSize + itsDragRegionSize,
 					&newSizes, &trueSize))
 		{
-		trueSize -= kDragRegionSize;
+		trueSize -= itsDragRegionSize;
 
 		JCoordinate position = 0;
 		for (JIndex i=1; i<index; i++)
 			{
-			position += newSizes.GetElement(i) + kDragRegionSize;
+			position += newSizes.GetElement(i) + itsDragRegionSize;
 			}
 
 		CreateCompartmentObject(index, position, trueSize);
@@ -278,7 +282,7 @@ JPartition::DeleteCompartment
 	)
 {
 	const JSize compartmentCount = GetCompartmentCount();
-	const JCoordinate fillSize   = itsSizes->GetElement(index) + kDragRegionSize;
+	const JCoordinate fillSize   = itsSizes->GetElement(index) + itsDragRegionSize;
 
 	itsSizes->RemoveElement(index);
 	itsMinSizes->RemoveElement(index);
@@ -459,7 +463,7 @@ JPartition::SetElasticSize()
 			{
 			if (i != itsElasticIndex)
 				{
-				elasticSize -= GetCompartmentSize(i) + kDragRegionSize;
+				elasticSize -= GetCompartmentSize(i) + itsDragRegionSize;
 				}
 			}
 		itsSizes->SetElement(itsElasticIndex, elasticSize);
@@ -489,14 +493,14 @@ JPartition::PrepareToDrag
 	for (JIndex i=1; i<compartmentCount; i++)
 		{
 		itsDragMin     = position;
-		*minDragCoord  = itsDragMin + GetMinCompartmentSize(i) + kDragRegionHalfSize;
-		position      += GetCompartmentSize(i) + kDragRegionSize;
+		*minDragCoord  = itsDragMin + GetMinCompartmentSize(i) + (itsDragRegionSize/2);
+		position      += GetCompartmentSize(i) + itsDragRegionSize;
 		if (coord <= position)
 			{
 			itsDragIndex  = i;
 			itsDragMax    = position + GetCompartmentSize(i+1);
 			*maxDragCoord = itsDragMax -
-							(GetMinCompartmentSize(i+1) + kDragRegionHalfSize + 1);
+							(GetMinCompartmentSize(i+1) + (itsDragRegionSize/2) + 1);
 			break;
 			}
 		}
@@ -519,9 +523,9 @@ JPartition::AdjustCompartmentsAfterDrag
 	)
 {
 	itsSizes->SetElement(itsDragIndex,
-						 coord - itsDragMin - kDragRegionHalfSize);
+						 coord - itsDragMin - (itsDragRegionSize/2));
 	itsSizes->SetElement(itsDragIndex + 1,
-						 itsDragMax - coord - kDragRegionHalfSize - 1);
+						 itsDragMax - coord - (itsDragRegionSize/2) - 1);
 
 	SetCompartmentSizes();
 }
@@ -551,13 +555,13 @@ JIndex i;
 	const JSize compartmentCount = GetCompartmentCount();
 	for (i=1; i<compartmentCount; i++)
 		{
-		itsDragMin += GetMinCompartmentSize(i) + kDragRegionSize;
-		position   += GetCompartmentSize(i) + kDragRegionSize;
+		itsDragMin += GetMinCompartmentSize(i) + itsDragRegionSize;
+		position   += GetCompartmentSize(i) + itsDragRegionSize;
 		if (coord <= position)
 			{
 			itsDragIndex   = i;
-			itsStartCoord  = position - kDragRegionHalfSize - 1;
-			itsDragMin    -= kDragRegionHalfSize - 1;
+			itsStartCoord  = position - (itsDragRegionSize/2) - 1;
+			itsDragMin    -= (itsDragRegionSize/2) - 1;
 			break;
 			}
 		}
@@ -567,9 +571,9 @@ JIndex i;
 	itsDragMax = GetTotalSize();
 	for (i=compartmentCount; i>itsDragIndex; i--)
 		{
-		itsDragMax -= GetMinCompartmentSize(i) + kDragRegionSize;
+		itsDragMax -= GetMinCompartmentSize(i) + itsDragRegionSize;
 		}
-	itsDragMax += kDragRegionHalfSize;
+	itsDragMax += (itsDragRegionSize/2);
 
 	assert( itsDragMax >= itsDragMin );
 
@@ -665,7 +669,7 @@ void
 JPartition::PTBoundsChanged()
 {
 	const JSize compartmentCount = GetCompartmentCount();
-	JCoordinate delta = GetTotalSize() - kDragRegionSize * (compartmentCount-1);
+	JCoordinate delta = GetTotalSize() - itsDragRegionSize * (compartmentCount-1);
 	for (JIndex i=1; i<=compartmentCount; i++)
 		{
 		delta -= GetCompartmentSize(i);

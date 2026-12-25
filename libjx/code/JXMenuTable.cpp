@@ -174,7 +174,7 @@ JXMenuTable::DrawCheckbox
 
 		if (isRadio)
 			{
-			boxRect.Shrink(-kRadioboxHalfHeight, -kRadioboxHalfHeight);
+			boxRect.Shrink(-ScaleLayout(kRadioboxHalfHeight), -ScaleLayout(kRadioboxHalfHeight));
 			if (isChecked)
 				{
 				JXDrawDownDiamond(p, boxRect, kJXDefaultBorderWidth, kJTrue, selColor);
@@ -187,7 +187,7 @@ JXMenuTable::DrawCheckbox
 
 		else if (isCheckbox)
 			{
-			boxRect.Shrink(-kCheckboxHalfHeight, -kCheckboxHalfHeight);
+			boxRect.Shrink(-ScaleLayout(kCheckboxHalfHeight), -ScaleLayout(kCheckboxHalfHeight));
 			if (isChecked)
 				{
 				JXDrawDownFrame(p, boxRect, kJXDefaultBorderWidth, kJTrue, selColor);
@@ -216,7 +216,7 @@ JXMenuTable::DrawSubmenuIndicator
 {
 	if (itsBaseMenuData->HasSubmenu(itemIndex))
 		{
-		JRect r = kSubmenuArrowRect;
+		JRect r = ScaleLayout(kSubmenuArrowRect);
 		r.Shift(rect.center());
 
 		const JColorIndex colorIndex =
@@ -389,7 +389,7 @@ JXMenuTable::CloseMenuOnMouseUp
 	const
 {
 	if (itsIsFirstDragFlag && itsMenu->IsHiddenPopupMenu() &&
-		!JMouseMoved(itsMouseDownPt, pt))
+		!JMouseMoved(itsMouseDownPt, pt, ScaleLayout(3)))
 		{
 		return kJFalse;
 		}
@@ -840,9 +840,9 @@ JXMenuTable::UpdateScrollRegions()
 	if (itsHasScrollUpFlag)
 		{
 		itsScrollUpRect = ap;
-		itsScrollUpRect.bottom = ap.top + kScrollRectSize;
+		itsScrollUpRect.bottom = ap.top + ScaleLayout(kScrollRectSize);
 
-		itsScrollUpArrowRect = kScrollUpArrowRect;
+		itsScrollUpArrowRect = ScaleLayout(kScrollUpArrowRect);
 		itsScrollUpArrowRect.Shift(itsScrollUpRect.center());
 		}
 	else
@@ -854,9 +854,9 @@ JXMenuTable::UpdateScrollRegions()
 	if (itsHasScrollDownFlag)
 		{
 		itsScrollDownRect = ap;
-		itsScrollDownRect.top = ap.bottom - kScrollRectSize;
+		itsScrollDownRect.top = ap.bottom - ScaleLayout(kScrollRectSize);
 
-		itsScrollDownArrowRect = kScrollDownArrowRect;
+		itsScrollDownArrowRect = ScaleLayout(kScrollDownArrowRect);
 		itsScrollDownArrowRect.Shift(itsScrollDownRect.center());
 		}
 	else

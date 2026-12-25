@@ -86,30 +86,34 @@ JXGetNewDirDialog::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 270,110, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(270),JXWindow::ScaleLayout(110), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXTextButton* okButton =
         new JXTextButton(JGetString("okButton::JXGetNewDirDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedBottom, 149,79, 62,22);
+                    JXWidget::kFixedRight, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(149),JXWidget::ScaleLayout(79), JXWidget::ScaleLayoutSpan(149,62),JXWidget::ScaleLayoutSpan(79,22));
     assert( okButton != NULL );
     okButton->SetShortcuts(JGetString("okButton::JXGetNewDirDialog::shortcuts::JXLayout"));
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXGetNewDirDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedBottom, 50,80, 60,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(50),JXWidget::ScaleLayout(80), JXWidget::ScaleLayoutSpan(50,60),JXWidget::ScaleLayoutSpan(80,20));
     assert( cancelButton != NULL );
     cancelButton->SetShortcuts(JGetString("cancelButton::JXGetNewDirDialog::shortcuts::JXLayout"));
 
     itsPathName =
         new JXInputField(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 20,40, 230,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(40), JXWidget::ScaleLayoutSpan(20,230),JXWidget::ScaleLayoutSpan(40,20));
     assert( itsPathName != NULL );
 
     JXStaticText* messageObj =
         new JXStaticText(JGetString("messageObj::JXGetNewDirDialog::JXLayout"), window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 20,20, 230,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(20,230),JXWidget::ScaleLayoutSpan(20,20));
     assert( messageObj != NULL );
 
 // end JXLayout

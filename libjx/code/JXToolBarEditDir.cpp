@@ -93,53 +93,61 @@ JXToolBarEditDir::BuildWindow()
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 320,430, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(320),JXWindow::ScaleLayout(430), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXScrollbarSet* scrollbarSet =
         new JXScrollbarSet(window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 15,100, 290,290);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(15),JXWidget::ScaleLayout(100), JXWidget::ScaleLayoutSpan(15,290),JXWidget::ScaleLayoutSpan(100,290));
     assert( scrollbarSet != NULL );
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXToolBarEditDir::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedBottom, 50,400, 70,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(50),JXWidget::ScaleLayout(400), JXWidget::ScaleLayoutSpan(50,70),JXWidget::ScaleLayoutSpan(400,20));
     assert( cancelButton != NULL );
     cancelButton->SetShortcuts(JGetString("cancelButton::JXToolBarEditDir::shortcuts::JXLayout"));
 
     JXTextButton* okButton =
         new JXTextButton(JGetString("okButton::JXToolBarEditDir::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedBottom, 200,400, 70,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(200),JXWidget::ScaleLayout(400), JXWidget::ScaleLayoutSpan(200,70),JXWidget::ScaleLayoutSpan(400,20));
     assert( okButton != NULL );
     okButton->SetShortcuts(JGetString("okButton::JXToolBarEditDir::shortcuts::JXLayout"));
 
     JXStaticText* obj1_JXLayout =
         new JXStaticText(JGetString("obj1_JXLayout::JXToolBarEditDir::JXLayout"), window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 20,10, 270,40);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(10), JXWidget::ScaleLayoutSpan(20,270),JXWidget::ScaleLayoutSpan(10,40));
     assert( obj1_JXLayout != NULL );
 
     itsShowToolBarCB =
         new JXTextCheckbox(JGetString("itsShowToolBarCB::JXToolBarEditDir::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,50, 135,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(50), JXWidget::ScaleLayoutSpan(20,135),JXWidget::ScaleLayoutSpan(50,20));
     assert( itsShowToolBarCB != NULL );
     itsShowToolBarCB->SetShortcuts(JGetString("itsShowToolBarCB::JXToolBarEditDir::shortcuts::JXLayout"));
 
     itsUseSmallButtonsCB =
         new JXTextCheckbox(JGetString("itsUseSmallButtonsCB::JXToolBarEditDir::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,70, 135,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(70), JXWidget::ScaleLayoutSpan(20,135),JXWidget::ScaleLayoutSpan(70,20));
     assert( itsUseSmallButtonsCB != NULL );
     itsUseSmallButtonsCB->SetShortcuts(JGetString("itsUseSmallButtonsCB::JXToolBarEditDir::shortcuts::JXLayout"));
 
     itsShowImagesCB =
         new JXTextCheckbox(JGetString("itsShowImagesCB::JXToolBarEditDir::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 160,50, 140,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(160),JXWidget::ScaleLayout(50), JXWidget::ScaleLayoutSpan(160,140),JXWidget::ScaleLayoutSpan(50,20));
     assert( itsShowImagesCB != NULL );
     itsShowImagesCB->SetShortcuts(JGetString("itsShowImagesCB::JXToolBarEditDir::shortcuts::JXLayout"));
 
     itsShowTextCB =
         new JXTextCheckbox(JGetString("itsShowTextCB::JXToolBarEditDir::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 160,70, 130,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(160),JXWidget::ScaleLayout(70), JXWidget::ScaleLayoutSpan(160,130),JXWidget::ScaleLayoutSpan(70,20));
     assert( itsShowTextCB != NULL );
     itsShowTextCB->SetShortcuts(JGetString("itsShowTextCB::JXToolBarEditDir::shortcuts::JXLayout"));
 

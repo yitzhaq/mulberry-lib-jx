@@ -77,39 +77,45 @@ JXEPSPrintSetupDialog::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 370,130, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(370),JXWindow::ScaleLayout(130), "");
     assert( window != NULL );
     SetWindow(window);
 
     itsChooseFileButton =
         new JXTextButton(JGetString("itsChooseFileButton::JXEPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,20, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(20,80),JXWidget::ScaleLayoutSpan(20,20));
     assert( itsChooseFileButton != NULL );
 
     JXTextButton* okButton =
         new JXTextButton(JGetString("okButton::JXEPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 229,99, 72,22);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(229),JXWidget::ScaleLayout(99), JXWidget::ScaleLayoutSpan(229,72),JXWidget::ScaleLayoutSpan(99,22));
     assert( okButton != NULL );
     okButton->SetShortcuts(JGetString("okButton::JXEPSPrintSetupDialog::shortcuts::JXLayout"));
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXEPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 80,100, 70,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(80),JXWidget::ScaleLayout(100), JXWidget::ScaleLayoutSpan(80,70),JXWidget::ScaleLayoutSpan(100,20));
     assert( cancelButton != NULL );
 
     itsBWCheckbox =
         new JXTextCheckbox(JGetString("itsBWCheckbox::JXEPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 190,60, 150,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(190),JXWidget::ScaleLayout(60), JXWidget::ScaleLayoutSpan(190,150),JXWidget::ScaleLayoutSpan(60,20));
     assert( itsBWCheckbox != NULL );
 
     itsPreviewCheckbox =
         new JXTextCheckbox(JGetString("itsPreviewCheckbox::JXEPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 30,60, 130,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(30),JXWidget::ScaleLayout(60), JXWidget::ScaleLayoutSpan(30,130),JXWidget::ScaleLayoutSpan(60,20));
     assert( itsPreviewCheckbox != NULL );
 
     itsFileInput =
         new JXFileInput(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 100,20, 250,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(100),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(100,250),JXWidget::ScaleLayoutSpan(20,20));
     assert( itsFileInput != NULL );
 
 // end JXLayout

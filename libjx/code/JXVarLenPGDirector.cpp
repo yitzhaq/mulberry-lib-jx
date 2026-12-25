@@ -59,24 +59,27 @@ JXVarLenPGDirector::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 270,80, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(270),JXWindow::ScaleLayout(80), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXVarLenPGDirector::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedBottom, 190,40, 60,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(190),JXWidget::ScaleLayout(40), JXWidget::ScaleLayoutSpan(190,60),JXWidget::ScaleLayoutSpan(40,20));
     assert( cancelButton != NULL );
     cancelButton->SetShortcuts(JGetString("cancelButton::JXVarLenPGDirector::shortcuts::JXLayout"));
 
     JXStaticText* text =
         new JXStaticText(JGetString("text::JXVarLenPGDirector::JXLayout"), window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 20,10, 230,20);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(10), JXWidget::ScaleLayoutSpan(20,230),JXWidget::ScaleLayoutSpan(10,20));
     assert( text != NULL );
 
     JXStaticText* counter =
         new JXStaticText(JGetString("counter::JXVarLenPGDirector::JXLayout"), window,
-                    JXWidget::kHElastic, JXWidget::kFixedBottom, 60,40, 100,20);
+                    JXWidget::kHElastic, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(60),JXWidget::ScaleLayout(40), JXWidget::ScaleLayoutSpan(60,100),JXWidget::ScaleLayoutSpan(40,20));
     assert( counter != NULL );
 
 // end JXLayout

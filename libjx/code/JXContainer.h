@@ -82,6 +82,13 @@ public:
 	virtual void	SetSize(const JCoordinate w, const JCoordinate h) = 0;
 	virtual void	AdjustSize(const JCoordinate dw, const JCoordinate dh) = 0;
 
+	static JCoordinate	ScaleLayout(const JCoordinate value);
+	static JCoordinate	ScaleLayoutSpan(const JCoordinate start, const JCoordinate length);
+	static JCoordinate	UnscaleLayout(const JCoordinate value);
+	static JRect		ScaleLayout(const JRect& rect);
+	static JRect		UnscaleLayout(const JRect& rect);
+	static void			SetLayoutScale(const JFloat scale);
+
 	JRect			GetBounds() const;				// local coords
 	virtual JRect	GetBoundsGlobal() const = 0;
 	JCoordinate		GetBoundsWidth() const;
@@ -238,6 +245,8 @@ private:
 	// hint
 
 	JXHintManager*	itsHintMgr;		// NULL if no hint
+
+	static JFloat	theLayoutScale;
 
 private:
 

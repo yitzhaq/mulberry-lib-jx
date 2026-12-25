@@ -74,6 +74,7 @@ public:
 	JBoolean		GetFontID(const JCharacter* xFontStr, JFontID* fontID) const;
 #ifdef _J_USE_XFT
 	XftFont*		GetXftFont(const JFontID id) const;
+	JFloat			GetResolution() const;
 #else
 	XFontStruct*	GetXFontInfo(const JFontID id) const;
 #endif

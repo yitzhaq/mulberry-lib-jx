@@ -1276,7 +1276,7 @@ JXTextMenuData::ConfigureTable
 		itsNeedGeomRecalcFlag = kJFalse;
 		itsMaxImageWidth      = 1;
 		itsMaxTextWidth       = 1;
-		itsMaxShortcutWidth   = JXMenuTable::kSubmenuColWidth;
+		itsMaxShortcutWidth   = JXWidget::ScaleLayout(JXMenuTable::kSubmenuColWidth);
 		itsHasNMShortcutsFlag = kJFalse;
 		itsItemHeights->RemoveAll();
 
@@ -1286,7 +1286,7 @@ JXTextMenuData::ConfigureTable
 			const TextItemData itemData = itsTextItemData->GetElement(i);
 			JCoordinate h =
 				(itsCompressHeightFlag && !hasCheckboxes && !hasSubmenus) ?
-				0 : JXMenuTable::kMinRowHeight;
+				0 : JXWidget::ScaleLayout(JXMenuTable::kMinRowHeight);
 
 			if (itemData.text != NULL)
 				{
@@ -1294,7 +1294,7 @@ JXTextMenuData::ConfigureTable
 					itsFontMgr->GetLineHeight(itemData.fontID, itemData.fontSize,
 											  itemData.fontStyle);
 				h = JMax(h, th);
-				const JCoordinate tw = 2*JXTextMenuTable::kHMarginWidth +
+				const JCoordinate tw = 2*JXWidget::ScaleLayout(JXTextMenuTable::kHMarginWidth) +
 					itsFontMgr->GetStringWidth(itemData.fontID, itemData.fontSize,
 											   itemData.fontStyle, *(itemData.text));
 				itsMaxTextWidth = JMax(itsMaxTextWidth, tw);
@@ -1313,8 +1313,8 @@ JXTextMenuData::ConfigureTable
 				const JCoordinate th =
 					itsFontMgr->GetLineHeight(itemData.fontID, itemData.fontSize, style);
 				h = JMax(h, th);
-				const JCoordinate tw = JXTextMenuTable::kHNMSMarginWidth +
-					JXTextMenuTable::kHMarginWidth +
+				const JCoordinate tw = JXWidget::ScaleLayout(JXTextMenuTable::kHNMSMarginWidth) +
+					JXWidget::ScaleLayout(JXTextMenuTable::kHMarginWidth) +
 					itsFontMgr->GetStringWidth(itemData.fontID, itemData.fontSize,
 											   style, *(itemData.nmShortcut));
 				itsMaxShortcutWidth = JMax(itsMaxShortcutWidth, tw);
@@ -1323,7 +1323,7 @@ JXTextMenuData::ConfigureTable
 			h += 2*(JXTextMenuTable::kHilightBorderWidth + 1);
 			if (i < itemCount && itemData.separator)
 				{
-				h += JXTextMenuTable::kSeparatorHeight;
+				h += JXWidget::ScaleLayout(JXTextMenuTable::kSeparatorHeight);
 				}
 
 			table->SetRowHeight(i,h);
@@ -1346,7 +1346,7 @@ JXTextMenuData::ConfigureTable
 
 	if (hasCheckboxes)
 		{
-		table->SetColWidth(1, JXMenuTable::kCheckboxColWidth +
+		table->SetColWidth(1, JXWidget::ScaleLayout(JXMenuTable::kCheckboxColWidth) +
 							  JXTextMenuTable::kHilightBorderWidth);
 		}
 	else

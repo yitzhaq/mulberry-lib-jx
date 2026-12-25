@@ -148,29 +148,33 @@ JXHelpDirector::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 600,550, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(600),JXWindow::ScaleLayout(550), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXScrollbarSet* scrollbarSet =
         new JXScrollbarSet(window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 0,30, 600,520);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(0),JXWidget::ScaleLayout(30), JXWidget::ScaleLayoutSpan(0,600),JXWidget::ScaleLayoutSpan(30,520));
     assert( scrollbarSet != NULL );
 
     JXMenuBar* menuBar =
         new JXMenuBar(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 0,0, 500,30);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(0),JXWidget::ScaleLayout(0), JXWidget::ScaleLayoutSpan(0,500),JXWidget::ScaleLayoutSpan(0,30));
     assert( menuBar != NULL );
 
     itsCloseButton =
         new JXTextButton(JGetString("itsCloseButton::JXHelpDirector::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 550,0, 50,30);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(550),JXWidget::ScaleLayout(0), JXWidget::ScaleLayoutSpan(550,50),JXWidget::ScaleLayoutSpan(0,30));
     assert( itsCloseButton != NULL );
     itsCloseButton->SetShortcuts(JGetString("itsCloseButton::JXHelpDirector::shortcuts::JXLayout"));
 
     itsTOCButton =
         new JXImageButton(window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 500,0, 50,30);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(500),JXWidget::ScaleLayout(0), JXWidget::ScaleLayoutSpan(500,50),JXWidget::ScaleLayoutSpan(0,30));
     assert( itsTOCButton != NULL );
 
 // end JXLayout

@@ -239,163 +239,192 @@ JXSearchTextDialog::BuildWindow()
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 450,310, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(450),JXWindow::ScaleLayout(310), "");
     assert( window != NULL );
     SetWindow(window);
 
     itsCloseButton =
         new JXTextButton(JGetString("itsCloseButton::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 320,280, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(320),JXWidget::ScaleLayout(280), JXWidget::ScaleLayoutSpan(320,80),JXWidget::ScaleLayoutSpan(280,20));
     assert( itsCloseButton != NULL );
     itsCloseButton->SetShortcuts(JGetString("itsCloseButton::JXSearchTextDialog::shortcuts::JXLayout"));
 
     JXStaticText* obj1_JXLayout =
         new JXStaticText(JGetString("obj1_JXLayout::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,31, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(31), JXWidget::ScaleLayoutSpan(20,80),JXWidget::ScaleLayoutSpan(31,20));
     assert( obj1_JXLayout != NULL );
 
     JXStaticText* obj2_JXLayout =
         new JXStaticText(JGetString("obj2_JXLayout::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,101, 90,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(101), JXWidget::ScaleLayoutSpan(20,90),JXWidget::ScaleLayoutSpan(101,20));
     assert( obj2_JXLayout != NULL );
 
     itsIgnoreCaseCB =
         new JXTextCheckbox(JGetString("itsIgnoreCaseCB::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,180, 130,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(180), JXWidget::ScaleLayoutSpan(20,130),JXWidget::ScaleLayoutSpan(180,20));
     assert( itsIgnoreCaseCB != NULL );
     itsIgnoreCaseCB->SetShortcuts(JGetString("itsIgnoreCaseCB::JXSearchTextDialog::shortcuts::JXLayout"));
 
     itsWrapSearchCB =
         new JXTextCheckbox(JGetString("itsWrapSearchCB::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,210, 130,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(210), JXWidget::ScaleLayoutSpan(20,130),JXWidget::ScaleLayoutSpan(210,20));
     assert( itsWrapSearchCB != NULL );
     itsWrapSearchCB->SetShortcuts(JGetString("itsWrapSearchCB::JXSearchTextDialog::shortcuts::JXLayout"));
 
     itsReplaceButton =
         new JXTextButton(JGetString("itsReplaceButton::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 300,50, 140,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(300),JXWidget::ScaleLayout(50), JXWidget::ScaleLayoutSpan(300,140),JXWidget::ScaleLayoutSpan(50,20));
     assert( itsReplaceButton != NULL );
     itsReplaceButton->SetShortcuts(JGetString("itsReplaceButton::JXSearchTextDialog::shortcuts::JXLayout"));
 
     itsEntireWordCB =
         new JXTextCheckbox(JGetString("itsEntireWordCB::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,240, 130,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(240), JXWidget::ScaleLayoutSpan(20,130),JXWidget::ScaleLayoutSpan(240,20));
     assert( itsEntireWordCB != NULL );
     itsEntireWordCB->SetShortcuts(JGetString("itsEntireWordCB::JXSearchTextDialog::shortcuts::JXLayout"));
 
     itsPrevReplaceMenu =
         new JXStringHistoryMenu(kHistoryLength, "", window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 250,130, 30,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(250),JXWidget::ScaleLayout(130), JXWidget::ScaleLayoutSpan(250,30),JXWidget::ScaleLayoutSpan(130,20));
     assert( itsPrevReplaceMenu != NULL );
 
     itsPrevSearchMenu =
         new JXStringHistoryMenu(kHistoryLength, "", window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 250,60, 30,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(250),JXWidget::ScaleLayout(60), JXWidget::ScaleLayoutSpan(250,30),JXWidget::ScaleLayoutSpan(60,20));
     assert( itsPrevSearchMenu != NULL );
 
     itsHelpButton =
         new JXTextButton(JGetString("itsHelpButton::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 60,280, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(60),JXWidget::ScaleLayout(280), JXWidget::ScaleLayoutSpan(60,80),JXWidget::ScaleLayoutSpan(280,20));
     assert( itsHelpButton != NULL );
     itsHelpButton->SetShortcuts(JGetString("itsHelpButton::JXSearchTextDialog::shortcuts::JXLayout"));
 
     itsSearchIsRegexCB =
         new JXTextCheckbox(JGetString("itsSearchIsRegexCB::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 160,180, 150,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(160),JXWidget::ScaleLayout(180), JXWidget::ScaleLayoutSpan(160,150),JXWidget::ScaleLayoutSpan(180,20));
     assert( itsSearchIsRegexCB != NULL );
     itsSearchIsRegexCB->SetShortcuts(JGetString("itsSearchIsRegexCB::JXSearchTextDialog::shortcuts::JXLayout"));
 
     itsReplaceIsRegexCB =
         new JXTextCheckbox(JGetString("itsReplaceIsRegexCB::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 320,180, 110,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(320),JXWidget::ScaleLayout(180), JXWidget::ScaleLayoutSpan(320,110),JXWidget::ScaleLayoutSpan(180,20));
     assert( itsReplaceIsRegexCB != NULL );
     itsReplaceIsRegexCB->SetShortcuts(JGetString("itsReplaceIsRegexCB::JXSearchTextDialog::shortcuts::JXLayout"));
 
     itsSingleLineCB =
         new JXTextCheckbox(JGetString("itsSingleLineCB::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 160,210, 150,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(160),JXWidget::ScaleLayout(210), JXWidget::ScaleLayoutSpan(160,150),JXWidget::ScaleLayoutSpan(210,20));
     assert( itsSingleLineCB != NULL );
     itsSingleLineCB->SetShortcuts(JGetString("itsSingleLineCB::JXSearchTextDialog::shortcuts::JXLayout"));
 
     itsPreserveCaseCB =
         new JXTextCheckbox(JGetString("itsPreserveCaseCB::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 320,210, 110,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(320),JXWidget::ScaleLayout(210), JXWidget::ScaleLayoutSpan(320,110),JXWidget::ScaleLayoutSpan(210,20));
     assert( itsPreserveCaseCB != NULL );
     itsPreserveCaseCB->SetShortcuts(JGetString("itsPreserveCaseCB::JXSearchTextDialog::shortcuts::JXLayout"));
 
     itsQRefButton =
         new JXTextButton(JGetString("itsQRefButton::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 190,280, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(190),JXWidget::ScaleLayout(280), JXWidget::ScaleLayoutSpan(190,80),JXWidget::ScaleLayoutSpan(280,20));
     assert( itsQRefButton != NULL );
 
     JXStaticText* obj3_JXLayout =
         new JXStaticText(JGetString("obj3_JXLayout::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 353,23, 40,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(353),JXWidget::ScaleLayout(23), JXWidget::ScaleLayoutSpan(353,40),JXWidget::ScaleLayoutSpan(23,20));
     assert( obj3_JXLayout != NULL );
 
     itsFindBackButton =
         new JXSearchTextButton(kJFalse, window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 300,20, 20,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(300),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(300,20),JXWidget::ScaleLayoutSpan(20,20));
     assert( itsFindBackButton != NULL );
 
     itsFindFwdButton =
         new JXSearchTextButton(kJTrue, window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 420,20, 20,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(420),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(420,20),JXWidget::ScaleLayoutSpan(20,20));
     assert( itsFindFwdButton != NULL );
 
     JXStaticText* obj4_JXLayout =
         new JXStaticText(JGetString("obj4_JXLayout::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 323,83, 100,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(323),JXWidget::ScaleLayout(83), JXWidget::ScaleLayoutSpan(323,100),JXWidget::ScaleLayoutSpan(83,20));
     assert( obj4_JXLayout != NULL );
 
     itsReplaceFindBackButton =
         new JXSearchTextButton(kJFalse, window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 300,80, 20,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(300),JXWidget::ScaleLayout(80), JXWidget::ScaleLayoutSpan(300,20),JXWidget::ScaleLayoutSpan(80,20));
     assert( itsReplaceFindBackButton != NULL );
 
     itsReplaceFindFwdButton =
         new JXSearchTextButton(kJTrue, window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 420,80, 20,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(420),JXWidget::ScaleLayout(80), JXWidget::ScaleLayoutSpan(420,20),JXWidget::ScaleLayoutSpan(80,20));
     assert( itsReplaceFindFwdButton != NULL );
 
     JXStaticText* obj5_JXLayout =
         new JXStaticText(JGetString("obj5_JXLayout::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 333,113, 80,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(333),JXWidget::ScaleLayout(113), JXWidget::ScaleLayoutSpan(333,80),JXWidget::ScaleLayoutSpan(113,20));
     assert( obj5_JXLayout != NULL );
 
     itsReplaceAllBackButton =
         new JXSearchTextButton(kJFalse, window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 300,110, 20,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(300),JXWidget::ScaleLayout(110), JXWidget::ScaleLayoutSpan(300,20),JXWidget::ScaleLayoutSpan(110,20));
     assert( itsReplaceAllBackButton != NULL );
 
     itsReplaceAllFwdButton =
         new JXSearchTextButton(kJTrue, window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 420,110, 20,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(420),JXWidget::ScaleLayout(110), JXWidget::ScaleLayoutSpan(420,20),JXWidget::ScaleLayoutSpan(110,20));
     assert( itsReplaceAllFwdButton != NULL );
 
     itsReplaceAllInSelButton =
         new JXTextButton(JGetString("itsReplaceAllInSelButton::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 300,140, 140,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(300),JXWidget::ScaleLayout(140), JXWidget::ScaleLayoutSpan(300,140),JXWidget::ScaleLayoutSpan(140,20));
     assert( itsReplaceAllInSelButton != NULL );
 
     itsStayOpenCB =
         new JXTextCheckbox(JGetString("itsStayOpenCB::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 160,240, 150,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(160),JXWidget::ScaleLayout(240), JXWidget::ScaleLayoutSpan(160,150),JXWidget::ScaleLayoutSpan(240,20));
     assert( itsStayOpenCB != NULL );
 
     itsRetainFocusCB =
         new JXTextCheckbox(JGetString("itsRetainFocusCB::JXSearchTextDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 320,240, 110,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(320),JXWidget::ScaleLayout(240), JXWidget::ScaleLayoutSpan(320,110),JXWidget::ScaleLayoutSpan(240,20));
     assert( itsRetainFocusCB != NULL );
 
     itsSearchInput =
         new JXInputField(kJTrue, kJFalse, window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 20,50, 220,40);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(50), JXWidget::ScaleLayoutSpan(20,220),JXWidget::ScaleLayoutSpan(50,40));
     assert( itsSearchInput != NULL );
 
     itsReplaceInput =
         new JXInputField(kJTrue, kJFalse, window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 20,120, 220,40);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(120), JXWidget::ScaleLayoutSpan(20,220),JXWidget::ScaleLayoutSpan(120,40));
     assert( itsReplaceInput != NULL );
 
 // end JXLayout

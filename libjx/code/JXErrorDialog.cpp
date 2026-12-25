@@ -57,24 +57,27 @@ JXErrorDialog::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 330,110, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(330),JXWindow::ScaleLayout(110), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXTextButton* okButton =
         new JXTextButton(JGetString("okButton::JXErrorDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedBottom, 139,79, 62,22);
+                    JXWidget::kFixedRight, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(139),JXWidget::ScaleLayout(79), JXWidget::ScaleLayoutSpan(139,62),JXWidget::ScaleLayoutSpan(79,22));
     assert( okButton != NULL );
     okButton->SetShortcuts(JGetString("okButton::JXErrorDialog::shortcuts::JXLayout"));
 
     JXStaticText* text =
         new JXStaticText(JGetString("text::JXErrorDialog::JXLayout"), window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 60,20, 250,50);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(60),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(60,250),JXWidget::ScaleLayoutSpan(20,50));
     assert( text != NULL );
 
     JXImageWidget* icon =
         new JXImageWidget(window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,20, 40,40);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(20,40),JXWidget::ScaleLayoutSpan(20,40));
     assert( icon != NULL );
 
 // end JXLayout

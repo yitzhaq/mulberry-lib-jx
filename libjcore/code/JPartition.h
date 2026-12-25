@@ -29,6 +29,8 @@ public:
 
 	virtual ~JPartition();
 
+	JCoordinate	GetDragRegionSize() const;
+
 	JSize	GetCompartmentCount() const;
 
 	JCoordinate	GetCompartmentSize(const JIndex index) const;
@@ -53,7 +55,8 @@ public:
 protected:
 
 	JPartition(const JArray<JCoordinate>& sizes, const JIndex elasticIndex,
-			   const JArray<JCoordinate>& minSizes);
+			   const JArray<JCoordinate>& minSizes,
+			   const JCoordinate dragRegionSize = kDragRegionSize);
 
 	JBoolean	InsertCompartment(const JIndex index, const JCoordinate size,
 								  const JCoordinate minSize);
@@ -83,6 +86,7 @@ private:
 	JArray<JCoordinate>*	itsSizes;
 	JIndex					itsElasticIndex;	// 0 => all expand equally
 	JArray<JCoordinate>*	itsMinSizes;
+	const JCoordinate		itsDragRegionSize;
 
 	// used during drag
 
@@ -107,6 +111,18 @@ private:
 	JPartition(const JPartition& source);
 	const JPartition& operator=(const JPartition& source);
 };
+
+/******************************************************************************
+ GetDragRegionSize
+
+ ******************************************************************************/
+
+inline JCoordinate
+JPartition::GetDragRegionSize()
+	const
+{
+	return itsDragRegionSize;
+}
 
 /******************************************************************************
  GetCompartmentCount

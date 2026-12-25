@@ -144,7 +144,7 @@ JXVertPartition::SetCompartmentSizes()
 		JXContainer* compartment = GetCompartment(i);
 		compartment->Place(0,y);
 		compartment->SetSize(w,h);
-		y += h + kDragRegionSize;
+		y += h + GetDragRegionSize();
 		}
 }
 
@@ -167,15 +167,16 @@ JXVertPartition::Draw
 	const JRect ap       = GetAperture();
 	const JCoordinate x1 = ap.left+1;
 	const JCoordinate x2 = ap.right-2;
+	const JCoordinate mid = GetDragRegionSize()/2;
 
 	const JSize compartmentCount = GetCompartmentCount();
 	JCoordinate y = 0;
 	for (JIndex i=1; i<compartmentCount; i++)
 		{
 		y += GetCompartmentSize(i);
-		p.Line(x1, y+1, x2, y+1);
-		p.Line(x1, y+3, x2, y+3);
-		y += kDragRegionSize;
+		p.Line(x1, y+mid-1, x2, y+mid-1);
+		p.Line(x1, y+mid+1, x2, y+mid+1);
+		y += GetDragRegionSize();
 		}
 }
 

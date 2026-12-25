@@ -21,6 +21,8 @@ const JCoordinate kJXDefaultBorderWidth = 2;
 
 const JSize kJXDefaultFontSize = kJDefaultFontSize;
 
+const JFloat kJXLayoutResolution = 96.0;	// dpi for which layouts are designed
+
 const Time kJXDoubleClickTime = 500;	// milliseconds
 
 // Since 24-bit color is the maximum, we should never get indicies

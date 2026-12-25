@@ -133,44 +133,51 @@ JXPSPageSetupDialog::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 240,160, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(240),JXWindow::ScaleLayout(160), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXStaticText* obj1_JXLayout =
         new JXStaticText(JGetString("obj1_JXLayout::JXPSPageSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 15,85, 75,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(15),JXWidget::ScaleLayout(85), JXWidget::ScaleLayoutSpan(15,75),JXWidget::ScaleLayoutSpan(85,20));
     assert( obj1_JXLayout != NULL );
 
     JXTextButton* okButton =
         new JXTextButton(JGetString("okButton::JXPSPageSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 139,129, 72,22);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(139),JXWidget::ScaleLayout(129), JXWidget::ScaleLayoutSpan(139,72),JXWidget::ScaleLayoutSpan(129,22));
     assert( okButton != NULL );
     okButton->SetShortcuts(JGetString("okButton::JXPSPageSetupDialog::shortcuts::JXLayout"));
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXPSPageSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 30,130, 70,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(30),JXWidget::ScaleLayout(130), JXWidget::ScaleLayoutSpan(30,70),JXWidget::ScaleLayoutSpan(130,20));
     assert( cancelButton != NULL );
 
     itsOrientation =
         new JXRadioGroup(window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 95,65, 94,54);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(95),JXWidget::ScaleLayout(65), JXWidget::ScaleLayoutSpan(95,94),JXWidget::ScaleLayoutSpan(65,54));
     assert( itsOrientation != NULL );
 
     JXImageRadioButton* portraitRB =
         new JXImageRadioButton(1, itsOrientation,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 5,5, 40,40);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayoutSpan(95,5),JXWidget::ScaleLayoutSpan(65,5), JXWidget::ScaleLayoutSpan(100,40),JXWidget::ScaleLayoutSpan(70,40));
     assert( portraitRB != NULL );
 
     JXImageRadioButton* landscapeRB =
         new JXImageRadioButton(2, itsOrientation,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 45,5, 40,40);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayoutSpan(95,45),JXWidget::ScaleLayoutSpan(65,5), JXWidget::ScaleLayoutSpan(140,40),JXWidget::ScaleLayoutSpan(70,40));
     assert( landscapeRB != NULL );
 
     itsPaperTypeMenu =
         new JXTextMenu(JGetString("itsPaperTypeMenu::JXPSPageSetupDialog::JXLayout"), window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 30,20, 180,30);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(30),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(30,180),JXWidget::ScaleLayoutSpan(20,30));
     assert( itsPaperTypeMenu != NULL );
 
 // end JXLayout

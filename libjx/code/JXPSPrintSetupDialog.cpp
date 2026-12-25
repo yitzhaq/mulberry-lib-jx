@@ -100,104 +100,122 @@ JXPSPrintSetupDialog::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 370,250, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(370),JXWindow::ScaleLayout(250), "");
     assert( window != NULL );
     SetWindow(window);
 
     itsPrintCmdLabel =
         new JXStaticText(JGetString("itsPrintCmdLabel::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 10,70, 100,19);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(10),JXWidget::ScaleLayout(70), JXWidget::ScaleLayoutSpan(10,100),JXWidget::ScaleLayoutSpan(70,19));
     assert( itsPrintCmdLabel != NULL );
 
     JXTextButton* okButton =
         new JXTextButton(JGetString("okButton::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 219,219, 72,22);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(219),JXWidget::ScaleLayout(219), JXWidget::ScaleLayoutSpan(219,72),JXWidget::ScaleLayoutSpan(219,22));
     assert( okButton != NULL );
     okButton->SetShortcuts(JGetString("okButton::JXPSPrintSetupDialog::shortcuts::JXLayout"));
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 70,220, 70,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(70),JXWidget::ScaleLayout(220), JXWidget::ScaleLayoutSpan(70,70),JXWidget::ScaleLayoutSpan(220,20));
     assert( cancelButton != NULL );
 
     JXStaticText* obj1_JXLayout =
         new JXStaticText(JGetString("obj1_JXLayout::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 50,30, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(50),JXWidget::ScaleLayout(30), JXWidget::ScaleLayoutSpan(50,80),JXWidget::ScaleLayoutSpan(30,20));
     assert( obj1_JXLayout != NULL );
 
     itsDestination =
         new JXRadioGroup(window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 135,20, 139,39);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(135),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(135,139),JXWidget::ScaleLayoutSpan(20,39));
     assert( itsDestination != NULL );
 
     JXTextRadioButton* obj2_JXLayout =
         new JXTextRadioButton(1, JGetString("obj2_JXLayout::JXPSPrintSetupDialog::JXLayout"), itsDestination,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 5,8, 70,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayoutSpan(135,5),JXWidget::ScaleLayoutSpan(20,8), JXWidget::ScaleLayoutSpan(140,70),JXWidget::ScaleLayoutSpan(28,20));
     assert( obj2_JXLayout != NULL );
     //obj2_JXLayout->SetShortcuts(JGetString("obj2_JXLayout::JXPSPrintSetupDialog::shortcuts::JXLayout"));
 
     JXTextRadioButton* obj3_JXLayout =
         new JXTextRadioButton(2, JGetString("obj3_JXLayout::JXPSPrintSetupDialog::JXLayout"), itsDestination,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 75,8, 50,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayoutSpan(135,75),JXWidget::ScaleLayoutSpan(20,8), JXWidget::ScaleLayoutSpan(210,50),JXWidget::ScaleLayoutSpan(28,20));
     assert( obj3_JXLayout != NULL );
     //obj3_JXLayout->SetShortcuts(JGetString("obj3_JXLayout::JXPSPrintSetupDialog::shortcuts::JXLayout"));
 
     itsPrintCmd =
         new JXInputField(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 110,70, 240,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(110),JXWidget::ScaleLayout(70), JXWidget::ScaleLayoutSpan(110,240),JXWidget::ScaleLayoutSpan(70,20));
     assert( itsPrintCmd != NULL );
 
     itsChooseFileButton =
         new JXTextButton(JGetString("itsChooseFileButton::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 30,70, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(30),JXWidget::ScaleLayout(70), JXWidget::ScaleLayoutSpan(30,80),JXWidget::ScaleLayoutSpan(70,20));
     assert( itsChooseFileButton != NULL );
     itsChooseFileButton->SetShortcuts(JGetString("itsChooseFileButton::JXPSPrintSetupDialog::shortcuts::JXLayout"));
 
     itsCopyCount =
         new JXIntegerInput(window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 170,110, 40,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(170),JXWidget::ScaleLayout(110), JXWidget::ScaleLayoutSpan(170,40),JXWidget::ScaleLayoutSpan(110,20));
     assert( itsCopyCount != NULL );
 
     itsBWCheckbox =
         new JXTextCheckbox(JGetString("itsBWCheckbox::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 110,190, 150,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(110),JXWidget::ScaleLayout(190), JXWidget::ScaleLayoutSpan(110,150),JXWidget::ScaleLayoutSpan(190,20));
     assert( itsBWCheckbox != NULL );
     itsBWCheckbox->SetShortcuts(JGetString("itsBWCheckbox::JXPSPrintSetupDialog::shortcuts::JXLayout"));
 
     itsFirstPageIndex =
         new JXIntegerInput(window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 230,150, 40,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(230),JXWidget::ScaleLayout(150), JXWidget::ScaleLayoutSpan(230,40),JXWidget::ScaleLayoutSpan(150,20));
     assert( itsFirstPageIndex != NULL );
 
     itsLastPageIndex =
         new JXIntegerInput(window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 290,150, 40,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(290),JXWidget::ScaleLayout(150), JXWidget::ScaleLayoutSpan(290,40),JXWidget::ScaleLayoutSpan(150,20));
     assert( itsLastPageIndex != NULL );
 
     itsPrintAllCB =
         new JXTextCheckbox(JGetString("itsPrintAllCB::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 40,150, 120,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(40),JXWidget::ScaleLayout(150), JXWidget::ScaleLayoutSpan(40,120),JXWidget::ScaleLayoutSpan(150,20));
     assert( itsPrintAllCB != NULL );
     itsPrintAllCB->SetShortcuts(JGetString("itsPrintAllCB::JXPSPrintSetupDialog::shortcuts::JXLayout"));
 
     itsFirstPageIndexLabel =
         new JXStaticText(JGetString("itsFirstPageIndexLabel::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 163,153, 66,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(163),JXWidget::ScaleLayout(153), JXWidget::ScaleLayoutSpan(163,66),JXWidget::ScaleLayoutSpan(153,20));
     assert( itsFirstPageIndexLabel != NULL );
 
     itsLastPageIndexLabel =
         new JXStaticText(JGetString("itsLastPageIndexLabel::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 273,153, 16,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(273),JXWidget::ScaleLayout(153), JXWidget::ScaleLayoutSpan(273,16),JXWidget::ScaleLayoutSpan(153,20));
     assert( itsLastPageIndexLabel != NULL );
 
     JXStaticText* obj4_JXLayout =
         new JXStaticText(JGetString("obj4_JXLayout::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 55,110, 115,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(55),JXWidget::ScaleLayout(110), JXWidget::ScaleLayoutSpan(55,115),JXWidget::ScaleLayoutSpan(110,20));
     assert( obj4_JXLayout != NULL );
 
     itsCollateCB =
         new JXTextCheckbox(JGetString("itsCollateCB::JXPSPrintSetupDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 240,110, 70,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(240),JXWidget::ScaleLayout(110), JXWidget::ScaleLayoutSpan(240,70),JXWidget::ScaleLayoutSpan(110,20));
     assert( itsCollateCB != NULL );
     itsCollateCB->SetShortcuts(JGetString("itsCollateCB::JXPSPrintSetupDialog::shortcuts::JXLayout"));
 

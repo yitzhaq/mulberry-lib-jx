@@ -46,7 +46,7 @@ JXPartition::JXPartition
 	)
 	:
 	JXWidgetSet(enclosure, hSizing, vSizing, x,y, w,h),
-	JPartition(sizes, elasticIndex, minSizes)
+	JPartition(sizes, elasticIndex, minSizes, 2*ScaleLayout(kDragRegionSize/2) + 1)
 {
 	itsCompartments = new JPtrArray<JXContainer>(JPtrArrayT::kForgetAll);
 	assert( itsCompartments != NULL );
@@ -193,7 +193,7 @@ JXPartition::CreateInitialCompartments()
 		JXWidgetSet* compartment = CreateCompartment(i, position, size);
 		itsCompartments->Append(compartment);
 
-		position += size + kDragRegionSize;
+		position += size + GetDragRegionSize();
 		}
 }
 

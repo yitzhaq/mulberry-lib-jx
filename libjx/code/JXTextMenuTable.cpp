@@ -81,7 +81,7 @@ JXTextMenuTable::Draw
 		if (itsTextMenuData->HasSeparator(i))
 			{
 			JRect r = GetCellRect(JPoint(1,i));
-			r.top   = r.bottom - kSeparatorHeight;
+			r.top   = r.bottom - ScaleLayout(kSeparatorHeight);
 			r.right = r.left + w;
 //			JXDrawDownFrame(p, r, kSeparatorHeight/2);
 
@@ -145,7 +145,7 @@ JXTextMenuTable::TableDrawCell
 			}
 		p.SetFont(id, size, style);
 
-		rect.left += kHMarginWidth;
+		rect.left += ScaleLayout(kHMarginWidth);
 
 		JXWindowPainter* xp = dynamic_cast(JXWindowPainter*, &p);
 		assert( xp != NULL );
@@ -157,7 +157,7 @@ JXTextMenuTable::TableDrawCell
 	else if (cell.x == kSubmenuColumnIndex && itsTextMenuData->HasSubmenu(cell.y))
 		{
 		rect.right -= kHilightBorderWidth;
-		rect.left   = rect.right - JXMenuTable::kSubmenuColWidth;
+		rect.left   = rect.right - ScaleLayout(JXMenuTable::kSubmenuColWidth);
 		DrawSubmenuIndicator(p, cell.y, rect,
 							 JConvertToBoolean(((JIndex) cell.y) == itsHilightRow));
 		}
@@ -176,7 +176,7 @@ JXTextMenuTable::TableDrawCell
 				}
 			p.SetFont(id, size, style);
 
-			rect.left  += kHNMSMarginWidth;
+			rect.left  += ScaleLayout(kHNMSMarginWidth);
 			rect.right -= kHilightBorderWidth;
 			p.String(rect, *nmShortcut, JPainter::kHAlignLeft, JPainter::kVAlignCenter);
 			}
@@ -200,7 +200,7 @@ JXTextMenuTable::CellToItemIndex
 	if (JIndex(cell.y) < GetRowCount() && itsTextMenuData->HasSeparator(cell.y))
 		{
 		const JRect r = GetCellRect(cell);
-		if (r.bottom - kSeparatorHeight <= pt.y && pt.y <= r.bottom)
+		if (r.bottom - ScaleLayout(kSeparatorHeight) <= pt.y && pt.y <= r.bottom)
 			{
 			*itemIndex = 0;
 			return kJFalse;
@@ -276,7 +276,7 @@ JXTextMenuTable::AdjustRectForSeparator
 	if (rowIndex < GetRowCount() && itsTextMenuData->HasSeparator(rowIndex))
 		{
 		JRect r   = rect;
-		r.bottom -= kSeparatorHeight;
+		r.bottom -= ScaleLayout(kSeparatorHeight);
 		return r;
 		}
 	else

@@ -12,6 +12,7 @@
 #include <JXDisplay.h>
 #include <JXColormap.h>
 #include <jXGlobals.h>
+#include <jXConstants.h>
 #include <JPtrArray-JString.h>
 #include <JOrderedSetUtil.h>
 #include <JMinMax.h>
@@ -28,6 +29,11 @@
 
 static const JCharacter* kItalicStr  = "-i";
 static const JCharacter* kObliqueStr = "-o";
+
+#ifdef _J_USE_XFT
+static const JFloat kMinResolution = 48.0;
+static const JFloat kMaxResolution = 480.0;
+#endif
 
 static JRegex nxmRegex = "^[0-9]+x[0-9]+$";		// non-const for SetMatchOnly()
 
@@ -819,6 +825,44 @@ JXFontManager::GetFontID
 	return kJTrue;
 #endif
 }
+
+#ifdef _J_USE_XFT
+
+/******************************************************************************
+ GetResolution
+
+	Returns the resolution in dpi at which Xft draws text, rounded to a
+	whole number.  A 72 point pattern goes through the same substitutions
+	that Xft applies when it opens a font (fonts.conf, Xft.dpi or else the
+	screen size, Xft.scale), so its pixel size is the resolution.  The
+	screen size is stored in whole millimetres, which is why a screen set
+	to 96 dpi can report 95.9 or 96.3.  A value outside any real display
+	(e.g. a server that reports zero millimetres) gives kJXLayoutResolution.
+
+ ******************************************************************************/
+
+JFloat
+JXFontManager::GetResolution()
+	const
+{
+	XftPattern* pattern = XftPatternCreate();
+	XftPatternAddDouble(pattern, XFT_SIZE, 72.0);
+	FcConfigSubstitute(NULL, pattern, FcMatchPattern);
+	XftDefaultSubstitute(*itsDisplay, DefaultScreen((Display*)*itsDisplay), pattern);
+
+	double size;
+	JFloat dpi = kJXLayoutResolution;
+	if (XftPatternGetDouble(pattern, XFT_PIXEL_SIZE, 0, &size) == XftResultMatch &&
+		kMinResolution <= size && size <= kMaxResolution)
+	{
+		dpi = JRound(size);
+	}
+
+	XftPatternDestroy(pattern);
+	return dpi;
+}
+
+#endif
 
 /******************************************************************************
  GetNewFont (private)

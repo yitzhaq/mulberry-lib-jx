@@ -212,11 +212,11 @@ JXImageMenuData::ConfigureTable
 
 		if (*hasCheckboxes)
 			{
-			itsColWidth += JXMenuTable::kCheckboxColWidth;
+			itsColWidth += JXWidget::ScaleLayout(JXMenuTable::kCheckboxColWidth);
 			}
 		if (*hasSubmenus)
 			{
-			itsColWidth += JXMenuTable::kSubmenuColWidth;
+			itsColWidth += JXWidget::ScaleLayout(JXMenuTable::kSubmenuColWidth);
 			}
 		}
 

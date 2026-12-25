@@ -60,79 +60,93 @@ JXEditWWWPrefsDialog::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 510,290, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(510),JXWindow::ScaleLayout(290), "");
     assert( window != NULL );
     SetWindow(window);
 
     itsShowURLCmdInput =
         new JXInputField(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 240,20, 250,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(240),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(240,250),JXWidget::ScaleLayoutSpan(20,20));
     assert( itsShowURLCmdInput != NULL );
 
     itsShowFileContentCmdInput =
         new JXInputField(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 240,80, 250,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(240),JXWidget::ScaleLayout(80), JXWidget::ScaleLayoutSpan(240,250),JXWidget::ScaleLayoutSpan(80,20));
     assert( itsShowFileContentCmdInput != NULL );
 
     itsShowFileLocationCmdInput =
         new JXInputField(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 240,140, 250,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(240),JXWidget::ScaleLayout(140), JXWidget::ScaleLayoutSpan(240,250),JXWidget::ScaleLayoutSpan(140,20));
     assert( itsShowFileLocationCmdInput != NULL );
 
     itsComposeMailCmdInput =
         new JXInputField(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 240,200, 250,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(240),JXWidget::ScaleLayout(200), JXWidget::ScaleLayoutSpan(240,250),JXWidget::ScaleLayoutSpan(200,20));
     assert( itsComposeMailCmdInput != NULL );
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 110,260, 70,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(110),JXWidget::ScaleLayout(260), JXWidget::ScaleLayoutSpan(110,70),JXWidget::ScaleLayoutSpan(260,20));
     assert( cancelButton != NULL );
 
     JXTextButton* okButton =
         new JXTextButton(JGetString("okButton::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 319,259, 72,22);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(319),JXWidget::ScaleLayout(259), JXWidget::ScaleLayoutSpan(319,72),JXWidget::ScaleLayoutSpan(259,22));
     assert( okButton != NULL );
     okButton->SetShortcuts(JGetString("okButton::JXEditWWWPrefsDialog::shortcuts::JXLayout"));
 
     JXStaticText* obj1_JXLayout =
         new JXStaticText(JGetString("obj1_JXLayout::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 240,40, 150,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(240),JXWidget::ScaleLayout(40), JXWidget::ScaleLayoutSpan(240,150),JXWidget::ScaleLayoutSpan(40,20));
     assert( obj1_JXLayout != NULL );
 
     JXStaticText* obj2_JXLayout =
         new JXStaticText(JGetString("obj2_JXLayout::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,23, 220,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(23), JXWidget::ScaleLayoutSpan(20,220),JXWidget::ScaleLayoutSpan(23,20));
     assert( obj2_JXLayout != NULL );
 
     JXStaticText* obj3_JXLayout =
         new JXStaticText(JGetString("obj3_JXLayout::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,203, 220,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(203), JXWidget::ScaleLayoutSpan(20,220),JXWidget::ScaleLayoutSpan(203,20));
     assert( obj3_JXLayout != NULL );
 
     JXStaticText* obj4_JXLayout =
         new JXStaticText(JGetString("obj4_JXLayout::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 240,220, 170,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(240),JXWidget::ScaleLayout(220), JXWidget::ScaleLayoutSpan(240,170),JXWidget::ScaleLayoutSpan(220,20));
     assert( obj4_JXLayout != NULL );
 
     JXStaticText* obj5_JXLayout =
         new JXStaticText(JGetString("obj5_JXLayout::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 240,100, 140,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(240),JXWidget::ScaleLayout(100), JXWidget::ScaleLayoutSpan(240,140),JXWidget::ScaleLayoutSpan(100,20));
     assert( obj5_JXLayout != NULL );
 
     JXStaticText* obj6_JXLayout =
         new JXStaticText(JGetString("obj6_JXLayout::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,83, 220,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(83), JXWidget::ScaleLayoutSpan(20,220),JXWidget::ScaleLayoutSpan(83,20));
     assert( obj6_JXLayout != NULL );
 
     JXStaticText* obj7_JXLayout =
         new JXStaticText(JGetString("obj7_JXLayout::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 240,160, 140,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(240),JXWidget::ScaleLayout(160), JXWidget::ScaleLayoutSpan(240,140),JXWidget::ScaleLayoutSpan(160,20));
     assert( obj7_JXLayout != NULL );
 
     JXStaticText* obj8_JXLayout =
         new JXStaticText(JGetString("obj8_JXLayout::JXEditWWWPrefsDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,143, 220,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(143), JXWidget::ScaleLayoutSpan(20,220),JXWidget::ScaleLayoutSpan(143,20));
     assert( obj8_JXLayout != NULL );
 
 // end JXLayout

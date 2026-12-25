@@ -65,104 +65,123 @@ JXChooseColorDialog::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 240,250, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(240),JXWindow::ScaleLayout(250), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXTextButton* okButton =
         new JXTextButton(JGetString("okButton::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedTop, 139,219, 62,22);
+                    JXWidget::kFixedRight, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(139),JXWidget::ScaleLayout(219), JXWidget::ScaleLayoutSpan(139,62),JXWidget::ScaleLayoutSpan(219,22));
     assert( okButton != NULL );
     okButton->SetShortcuts(JGetString("okButton::JXChooseColorDialog::shortcuts::JXLayout"));
 
     JXTextButton* cancelButton =
         new JXTextButton(JGetString("cancelButton::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 40,220, 60,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(40),JXWidget::ScaleLayout(220), JXWidget::ScaleLayoutSpan(40,60),JXWidget::ScaleLayoutSpan(220,20));
     assert( cancelButton != NULL );
 
     JXStaticText* obj1_JXLayout =
         new JXStaticText(JGetString("obj1_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 70,25, 50,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(70),JXWidget::ScaleLayout(25), JXWidget::ScaleLayoutSpan(70,50),JXWidget::ScaleLayoutSpan(25,20));
     assert( obj1_JXLayout != NULL );
 
     JXStaticText* obj2_JXLayout =
         new JXStaticText(JGetString("obj2_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,70, 50,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(70), JXWidget::ScaleLayoutSpan(20,50),JXWidget::ScaleLayoutSpan(70,20));
     assert( obj2_JXLayout != NULL );
 
     JXStaticText* obj3_JXLayout =
         new JXStaticText(JGetString("obj3_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,90, 50,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(90), JXWidget::ScaleLayoutSpan(20,50),JXWidget::ScaleLayoutSpan(90,20));
     assert( obj3_JXLayout != NULL );
 
     JXStaticText* obj4_JXLayout =
         new JXStaticText(JGetString("obj4_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,110, 50,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(110), JXWidget::ScaleLayoutSpan(20,50),JXWidget::ScaleLayoutSpan(110,20));
     assert( obj4_JXLayout != NULL );
 
     itsHSlider =
         new JXSlider(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 70,70, 150,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(70),JXWidget::ScaleLayout(70), JXWidget::ScaleLayoutSpan(70,150),JXWidget::ScaleLayoutSpan(70,20));
     assert( itsHSlider != NULL );
 
     itsSSlider =
         new JXSlider(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 70,90, 150,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(70),JXWidget::ScaleLayout(90), JXWidget::ScaleLayoutSpan(70,150),JXWidget::ScaleLayoutSpan(90,20));
     assert( itsSSlider != NULL );
 
     itsVSlider =
         new JXSlider(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 70,110, 150,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(70),JXWidget::ScaleLayout(110), JXWidget::ScaleLayoutSpan(70,150),JXWidget::ScaleLayoutSpan(110,20));
     assert( itsVSlider != NULL );
 
     itsColorSample =
         new JXFlatRect(window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 130,20, 30,30);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(130),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(130,30),JXWidget::ScaleLayoutSpan(20,30));
     assert( itsColorSample != NULL );
 
     JXStaticText* obj5_JXLayout =
         new JXStaticText(JGetString("obj5_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,140, 50,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(140), JXWidget::ScaleLayoutSpan(20,50),JXWidget::ScaleLayoutSpan(140,20));
     assert( obj5_JXLayout != NULL );
 
     JXStaticText* obj6_JXLayout =
         new JXStaticText(JGetString("obj6_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,160, 50,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(160), JXWidget::ScaleLayoutSpan(20,50),JXWidget::ScaleLayoutSpan(160,20));
     assert( obj6_JXLayout != NULL );
 
     JXStaticText* obj7_JXLayout =
         new JXStaticText(JGetString("obj7_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,180, 50,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(180), JXWidget::ScaleLayoutSpan(20,50),JXWidget::ScaleLayoutSpan(180,20));
     assert( obj7_JXLayout != NULL );
 
     itsRInput =
         new JXIntegerInput(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 150,140, 70,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(150),JXWidget::ScaleLayout(140), JXWidget::ScaleLayoutSpan(150,70),JXWidget::ScaleLayoutSpan(140,20));
     assert( itsRInput != NULL );
 
     itsGInput =
         new JXIntegerInput(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 150,160, 70,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(150),JXWidget::ScaleLayout(160), JXWidget::ScaleLayoutSpan(150,70),JXWidget::ScaleLayoutSpan(160,20));
     assert( itsGInput != NULL );
 
     itsBInput =
         new JXIntegerInput(window,
-                    JXWidget::kHElastic, JXWidget::kFixedTop, 150,180, 70,20);
+                    JXWidget::kHElastic, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(150),JXWidget::ScaleLayout(180), JXWidget::ScaleLayoutSpan(150,70),JXWidget::ScaleLayoutSpan(180,20));
     assert( itsBInput != NULL );
 
     JXStaticText* obj8_JXLayout =
         new JXStaticText(JGetString("obj8_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 70,140, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(70),JXWidget::ScaleLayout(140), JXWidget::ScaleLayoutSpan(70,80),JXWidget::ScaleLayoutSpan(140,20));
     assert( obj8_JXLayout != NULL );
 
     JXStaticText* obj9_JXLayout =
         new JXStaticText(JGetString("obj9_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 70,160, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(70),JXWidget::ScaleLayout(160), JXWidget::ScaleLayoutSpan(70,80),JXWidget::ScaleLayoutSpan(160,20));
     assert( obj9_JXLayout != NULL );
 
     JXStaticText* obj10_JXLayout =
         new JXStaticText(JGetString("obj10_JXLayout::JXChooseColorDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 70,180, 80,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(70),JXWidget::ScaleLayout(180), JXWidget::ScaleLayoutSpan(70,80),JXWidget::ScaleLayoutSpan(180,20));
     assert( obj10_JXLayout != NULL );
 
 // end JXLayout

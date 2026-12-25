@@ -126,8 +126,8 @@ JXScrolltab::PlaceHoriz
 		x = xmin;
 		}
 
-	Place(x, itsScrollbar->GetBoundsHeight() - kAcrossSize);
-	SetSize(kAlongSize, kAcrossSize);
+	Place(x, itsScrollbar->GetBoundsHeight() - ScaleLayout(kAcrossSize));
+	SetSize(ScaleLayout(kAlongSize), ScaleLayout(kAcrossSize));
 }
 
 void
@@ -148,8 +148,8 @@ JXScrolltab::PlaceVert
 		y = ymin;
 		}
 
-	Place(itsScrollbar->GetBoundsWidth() - kAcrossSize, y);
-	SetSize(kAcrossSize, kAlongSize);
+	Place(itsScrollbar->GetBoundsWidth() - ScaleLayout(kAcrossSize), y);
+	SetSize(ScaleLayout(kAcrossSize), ScaleLayout(kAlongSize));
 }
 
 /******************************************************************************

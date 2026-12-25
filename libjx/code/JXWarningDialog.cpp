@@ -57,30 +57,34 @@ JXWarningDialog::BuildWindow
 {
 // begin JXLayout
 
-    JXWindow* window = new JXWindow(this, 330,110, "");
+    JXWindow* window = new JXWindow(this, JXWindow::ScaleLayout(330),JXWindow::ScaleLayout(110), "");
     assert( window != NULL );
     SetWindow(window);
 
     JXTextButton* noButton =
         new JXTextButton(JGetString("noButton::JXWarningDialog::JXLayout"), window,
-                    JXWidget::kFixedRight, JXWidget::kFixedBottom, 200,80, 60,20);
+                    JXWidget::kFixedRight, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(200),JXWidget::ScaleLayout(80), JXWidget::ScaleLayoutSpan(200,60),JXWidget::ScaleLayoutSpan(80,20));
     assert( noButton != NULL );
     noButton->SetShortcuts(JGetString("noButton::JXWarningDialog::shortcuts::JXLayout"));
 
     JXTextButton* yesButton =
         new JXTextButton(JGetString("yesButton::JXWarningDialog::JXLayout"), window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedBottom, 70,80, 60,20);
+                    JXWidget::kFixedLeft, JXWidget::kFixedBottom,
+                    JXWidget::ScaleLayout(70),JXWidget::ScaleLayout(80), JXWidget::ScaleLayoutSpan(70,60),JXWidget::ScaleLayoutSpan(80,20));
     assert( yesButton != NULL );
     yesButton->SetShortcuts(JGetString("yesButton::JXWarningDialog::shortcuts::JXLayout"));
 
     JXStaticText* text =
         new JXStaticText(JGetString("text::JXWarningDialog::JXLayout"), window,
-                    JXWidget::kHElastic, JXWidget::kVElastic, 60,20, 250,50);
+                    JXWidget::kHElastic, JXWidget::kVElastic,
+                    JXWidget::ScaleLayout(60),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(60,250),JXWidget::ScaleLayoutSpan(20,50));
     assert( text != NULL );
 
     JXImageWidget* icon =
         new JXImageWidget(window,
-                    JXWidget::kFixedLeft, JXWidget::kFixedTop, 20,20, 40,40);
+                    JXWidget::kFixedLeft, JXWidget::kFixedTop,
+                    JXWidget::ScaleLayout(20),JXWidget::ScaleLayout(20), JXWidget::ScaleLayoutSpan(20,40),JXWidget::ScaleLayoutSpan(20,40));
     assert( icon != NULL );
 
 // end JXLayout

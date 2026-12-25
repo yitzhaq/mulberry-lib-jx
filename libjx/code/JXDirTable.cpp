@@ -496,7 +496,7 @@ JXDirTable::TableDrawCell
 	if (icon != NULL)
 		{
 		JRect r = rect;
-		r.right = r.left + kIconWidth;
+		r.right = r.left + ScaleLayout(kIconWidth);
 		p.Image(*icon, icon->GetBounds(), r);
 		}
 
@@ -514,7 +514,7 @@ JXDirTable::TableDrawCell
 			  JFontStyle(kJFalse, italic, 0, kJFalse, color));
 
 	JRect r = rect;
-	r.left += kIconWidth + kHMarginWidth;
+	r.left += ScaleLayout(kIconWidth + kHMarginWidth);
 	p.String(r, entry.GetName(), JPainter::kHAlignLeft, JPainter::kVAlignCenter);
 }
 
@@ -1260,6 +1260,6 @@ JXDirTable::ApertureResized
 void
 JXDirTable::AdjustColWidths()
 {
-	const JCoordinate minWidth = kIconWidth + itsMaxStringWidth + kTextPadding;
+	const JCoordinate minWidth = ScaleLayout(kIconWidth) + itsMaxStringWidth + ScaleLayout(kTextPadding);
 	SetColWidth(1, JMax(minWidth, GetApertureWidth()));
 }

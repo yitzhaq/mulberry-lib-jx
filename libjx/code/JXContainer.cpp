@@ -51,7 +51,11 @@
 #include <jXUtil.h>
 #include <jXGlobals.h>
 #include <JString.h>
+#include <JMinMax.h>
+#include <jMath.h>
 #include <jAssert.h>
+
+JFloat JXContainer::theLayoutScale = 1.0;
 
 /******************************************************************************
  Constructor (protected)
@@ -155,6 +159,76 @@ JXContainer::~JXContainer()
 	delete itsHintMgr;
 
 	DeleteEnclosedObjects();
+}
+
+/******************************************************************************
+ Layout scale (static)
+
+	Layout coordinates are designed for text drawn at kJXLayoutResolution.
+	When text is drawn at a higher resolution, they are scaled by the same
+	factor so that the text still fits.  A span is scaled at both of its
+	edges so that adjacent objects stay adjacent.  Layouts are never
+	shrunk, since they already fit smaller text.  A size that is stored
+	so that it can be restored later is unscaled first.  Halves round
+	away from zero, so that a move by -x exactly undoes a move by x.
+
+ ******************************************************************************/
+
+JCoordinate
+JXContainer::ScaleLayout
+	(
+	const JCoordinate value
+	)
+{
+	return (value < 0 ? -JRound(-value * theLayoutScale) : JRound(value * theLayoutScale));
+}
+
+JCoordinate
+JXContainer::ScaleLayoutSpan
+	(
+	const JCoordinate start,
+	const JCoordinate length
+	)
+{
+	return ScaleLayout(start + length) - ScaleLayout(start);
+}
+
+JCoordinate
+JXContainer::UnscaleLayout
+	(
+	const JCoordinate value
+	)
+{
+	return (value < 0 ? -JRound(-value / theLayoutScale) : JRound(value / theLayoutScale));
+}
+
+JRect
+JXContainer::ScaleLayout
+	(
+	const JRect& rect
+	)
+{
+	return JRect(ScaleLayout(rect.top), ScaleLayout(rect.left),
+				 ScaleLayout(rect.bottom), ScaleLayout(rect.right));
+}
+
+JRect
+JXContainer::UnscaleLayout
+	(
+	const JRect& rect
+	)
+{
+	return JRect(UnscaleLayout(rect.top), UnscaleLayout(rect.left),
+				 UnscaleLayout(rect.bottom), UnscaleLayout(rect.right));
+}
+
+void
+JXContainer::SetLayoutScale
+	(
+	const JFloat scale
+	)
+{
+	theLayoutScale = JMax(scale, 1.0);
 }
 
 /******************************************************************************

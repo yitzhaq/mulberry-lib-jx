@@ -95,7 +95,7 @@ JXHintDirector::BuildWindow
 	JXStaticText* textWidget =
 		new JXStaticText(text, window,
 						 JXWidget::kFixedLeft, JXWidget::kFixedTop,
-						 kHMargin, kVMargin, 0,0);
+						 JXWidget::ScaleLayout(kHMargin), JXWidget::ScaleLayout(kVMargin), 0,0);
 	assert( textWidget != NULL );
 
 	JCoordinate ascent = 0, descent = 0;
@@ -110,8 +110,8 @@ JXHintDirector::BuildWindow
 													  &ascent, &descent);
 		}
 
-	const JCoordinate w = 2*kHMargin + textWidget->GetFrameWidth();
-	const JCoordinate h = 2*kVMargin + textWidget->GetFrameHeight() - descent;
+	const JCoordinate w = 2*JXWidget::ScaleLayout(kHMargin) + textWidget->GetFrameWidth();
+	const JCoordinate h = 2*JXWidget::ScaleLayout(kVMargin) + textWidget->GetFrameHeight() - descent;
 	window->SetSize(w,h);
 
 	// place window

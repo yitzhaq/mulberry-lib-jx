@@ -144,7 +144,7 @@ JXHorizPartition::SetCompartmentSizes()
 		JXContainer* compartment = GetCompartment(i);
 		compartment->Place(x,0);
 		compartment->SetSize(w,h);
-		x += w + kDragRegionSize;
+		x += w + GetDragRegionSize();
 		}
 }
 
@@ -167,15 +167,16 @@ JXHorizPartition::Draw
 	const JRect ap       = GetAperture();
 	const JCoordinate y1 = ap.top+1;
 	const JCoordinate y2 = ap.bottom-2;
+	const JCoordinate mid = GetDragRegionSize()/2;
 
 	const JSize compartmentCount = GetCompartmentCount();
 	JCoordinate x = 0;
 	for (JIndex i=1; i<compartmentCount; i++)
 		{
 		x += GetCompartmentSize(i);
-		p.Line(x+1, y1, x+1, y2);
-		p.Line(x+3, y1, x+3, y2);
-		x += kDragRegionSize;
+		p.Line(x+mid-1, y1, x+mid-1, y2);
+		p.Line(x+mid+1, y1, x+mid+1, y2);
+		x += GetDragRegionSize();
 		}
 }
 

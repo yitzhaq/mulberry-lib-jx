@@ -44,13 +44,13 @@ JXScrollbarSet::JXScrollbarSet
 
 	itsHScrollbar =
 		new JXScrollbar(this, kHElastic, kFixedBottom,
-						0,h-kScrollBarWidth, w-kScrollBarWidth,kScrollBarWidth);
+						0,h-ScaleLayout(kScrollBarWidth), w-ScaleLayout(kScrollBarWidth),ScaleLayout(kScrollBarWidth));
 	assert( itsHScrollbar != NULL );
 	itsHScrollbar->Hide();
 
 	itsVScrollbar =
 		new JXScrollbar(this, kFixedRight, kVElastic,
-						w-kScrollBarWidth,0, kScrollBarWidth,h-kScrollBarWidth);
+						w-ScaleLayout(kScrollBarWidth),0, ScaleLayout(kScrollBarWidth),h-ScaleLayout(kScrollBarWidth));
 	assert( itsVScrollbar != NULL );
 	itsVScrollbar->Hide();
 }
@@ -118,7 +118,7 @@ JXScrollbarSet::ShowScrollbars
 	if (showH)
 		{
 		itsHScrollbar->Show();
-		sEnclH -= kScrollBarWidth;
+		sEnclH -= ScaleLayout(kScrollBarWidth);
 		}
 	else
 		{
@@ -128,15 +128,15 @@ JXScrollbarSet::ShowScrollbars
 	if (showV)
 		{
 		itsVScrollbar->Show();
-		sEnclW -= kScrollBarWidth;
+		sEnclW -= ScaleLayout(kScrollBarWidth);
 		}
 	else
 		{
 		itsVScrollbar->Hide();
 		}
 
-	itsHScrollbar->SetSize(sEnclW, kScrollBarWidth);
-	itsVScrollbar->SetSize(kScrollBarWidth, sEnclH);
+	itsHScrollbar->SetSize(sEnclW, ScaleLayout(kScrollBarWidth));
+	itsVScrollbar->SetSize(ScaleLayout(kScrollBarWidth), sEnclH);
 
 	// We do this last because JXScrollableWidget
 	// will call us again.
