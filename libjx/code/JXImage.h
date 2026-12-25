@@ -62,6 +62,7 @@ public:
 
 	JXImage(const JXImage& source);
 	JXImage(const JXImage& source, const JRect& rect);
+	JXImage(const JXImage& source, const JCoordinate width, const JCoordinate height);
 
 	virtual ~JXImage();
 
@@ -82,6 +83,10 @@ public:
 								  const JBoolean allowApproxColors = kJTrue);
 
 	JError	WriteXPM(const JCharacter* fileName) const;
+
+	static void	ResampleARGB(const unsigned long* src, const JCoordinate srcWidth,
+							 const JCoordinate srcHeight, unsigned long* dst,
+							 const JCoordinate dstWidth, const JCoordinate dstHeight);
 
 	virtual JXImage*	Copy() const;
 

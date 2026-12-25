@@ -79,6 +79,7 @@ JXImageButton::SetBitmap
 
 	itsImage = new JXImage(GetDisplay(), GetColormap(), bitmap, foreColor, backColor);
 	assert( itsImage != NULL );
+	itsImage = ScaleLayoutImage(itsImage);
 
 	itsOwnsImageFlag = kJTrue;
 
@@ -100,6 +101,7 @@ JXImageButton::SetImage
 {
 	JXImage* image = new JXImage(GetDisplay(), GetColormap(), xpm);
 	assert( image != NULL );
+	image = ScaleLayoutImage(image);
 	SetImage(image, kJTrue, backColor);
 }
 

@@ -36,6 +36,7 @@ class JXSelectionManager;
 class JXDNDManager;
 class JXMenuManager;
 class JXHintManager;
+class JXImage;
 
 class JXContainer : virtual public JBroadcaster
 {
@@ -87,6 +88,7 @@ public:
 	static JCoordinate	UnscaleLayout(const JCoordinate value);
 	static JRect		ScaleLayout(const JRect& rect);
 	static JRect		UnscaleLayout(const JRect& rect);
+	static JXImage*		ScaleLayoutImage(JXImage* image);
 	static void			SetLayoutScale(const JFloat scale);
 
 	JRect			GetBounds() const;				// local coords

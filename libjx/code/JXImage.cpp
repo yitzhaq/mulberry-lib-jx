@@ -31,6 +31,7 @@
 #include <jStreamUtil.h>
 #include <jFileUtil.h>
 #include <JOrderedSetUtil.h>
+#include <JMinMax.h>
 
 #ifdef _J_HAS_XPM
 #include <xpm.h>
@@ -463,6 +464,193 @@ JXImage::JXImage
 		}
 
 	CopyColorList(source);
+}
+
+/******************************************************************************
+ Copy constructor (resampled image)
+
+	Each pixel averages the source pixels that it covers.  A pixel that is
+	at least half covered by the source's mask is opaque, so the copy keeps
+	a mask with hard edges, like the source.  Without preallocated colors,
+	or for a bitmap (depth 1), the copy takes the nearest source pixel
+	instead, so it needs no new colors.
+
+ ******************************************************************************/
+
+JXImage::JXImage
+	(
+	const JXImage&		source,
+	const JCoordinate	width,
+	const JCoordinate	height
+	)
+	:
+	JImage(width, height, source.GetColormap())
+{
+	JXImageX(source.itsDisplay, source.itsColormap, source.itsDepth);
+	itsDefState = source.itsDefState;
+
+	if (source.itsGC != NULL)
+		{
+		ForcePrivateGC();
+		}
+
+	const JCoordinate srcWidth  = source.GetWidth();
+	const JCoordinate srcHeight = source.GetHeight();
+
+	JXImageMask* srcMask;
+	const JBoolean hasMask = source.GetMask(&srcMask);
+
+	PrepareForImageData();
+
+	if (hasMask)
+		{
+		itsMask = new JXImageMask(itsDisplay, itsColormap, width, height, kJTrue);
+		assert( itsMask != NULL );
+		}
+
+	if (itsColormap->AllColorsPreallocated() && itsDepth > 1)
+		{
+		unsigned long* srcPixels = new unsigned long [ srcWidth * srcHeight ];
+		assert( srcPixels != NULL );
+
+		for (JCoordinate x=0; x<srcWidth; x++)
+			{
+			for (JCoordinate y=0; y<srcHeight; y++)
+				{
+				unsigned long pixel = 0;
+				if (!hasMask || srcMask->ContainsPixel(x,y))
+					{
+					JSize r,g,b;
+					itsColormap->GetRGB(source.GetColor(x,y), &r, &g, &b);
+					pixel = 0xFF000000 | ((r & 0xFF00) << 8) | (g & 0xFF00) | (b >> 8);
+					}
+				srcPixels[ srcWidth * y + x ] = pixel;
+				}
+			}
+
+		unsigned long* pixels = new unsigned long [ width * height ];
+		assert( pixels != NULL );
+
+		ResampleARGB(srcPixels, srcWidth, srcHeight, pixels, width, height);
+		delete [] srcPixels;
+
+		for (JCoordinate x=0; x<width; x++)
+			{
+			for (JCoordinate y=0; y<height; y++)
+				{
+				const unsigned long pixel = pixels[ width * y + x ];
+				if (hasMask && (pixel >> 24) < 0x80)
+					{
+					itsMask->RemovePixel(x,y);
+					XPutPixel(itsImage, x,y, 0);
+					}
+				else
+					{
+					JColorIndex color;
+					if (itsColormap->AllocateStaticColor(((pixel >> 16) & 0xFF) * 257,
+														 ((pixel >> 8)  & 0xFF) * 257,
+														 (pixel & 0xFF) * 257, &color))
+						{
+						XPutPixel(itsImage, x,y, itsColormap->GetXPixel(color));
+						}
+					else
+						{
+						XPutPixel(itsImage, x,y, source.GetSystemColor((x * srcWidth)  / width,
+																		 (y * srcHeight) / height));
+						}
+					}
+				}
+			}
+
+		delete [] pixels;
+		}
+	else
+		{
+		for (JCoordinate x=0; x<width; x++)
+			{
+			for (JCoordinate y=0; y<height; y++)
+				{
+				const JCoordinate sx = (x * srcWidth)  / width;
+				const JCoordinate sy = (y * srcHeight) / height;
+				if (hasMask && !srcMask->ContainsPixel(sx,sy))
+					{
+					itsMask->RemovePixel(x,y);
+					XPutPixel(itsImage, x,y, 0);
+					}
+				else
+					{
+					XPutPixel(itsImage, x,y, source.GetSystemColor(sx,sy));
+					}
+				}
+			}
+
+		CopyColorList(source);
+		}
+
+	ImageDataFinished();
+}
+
+/******************************************************************************
+ ResampleARGB (static)
+
+	Scales 0xAARRGGBB pixels: each target pixel averages the source pixels
+	under it, weighted by how much of each it covers, with the color
+	weighted by alpha so that transparent pixels do not darken the edges.
+
+ ******************************************************************************/
+
+void
+JXImage::ResampleARGB
+	(
+	const unsigned long*	src,
+	const JCoordinate		srcWidth,
+	const JCoordinate		srcHeight,
+	unsigned long*			dst,
+	const JCoordinate		dstWidth,
+	const JCoordinate		dstHeight
+	)
+{
+	const double xRatio = (double) srcWidth  / dstWidth;
+	const double yRatio = (double) srcHeight / dstHeight;
+	const double area   = xRatio * yRatio;
+
+	for (JCoordinate y=0; y<dstHeight; y++)
+		{
+		const double y0 = y * yRatio;
+		const double y1 = y0 + yRatio;
+		for (JCoordinate x=0; x<dstWidth; x++)
+			{
+			const double x0 = x * xRatio;
+			const double x1 = x0 + xRatio;
+
+			double a = 0.0, r = 0.0, g = 0.0, b = 0.0;
+			for (JCoordinate sy = (JCoordinate) y0; sy < srcHeight && sy < y1; sy++)
+				{
+				const double h = JMin(y1, sy + 1.0) - JMax(y0, (double) sy);
+				for (JCoordinate sx = (JCoordinate) x0; sx < srcWidth && sx < x1; sx++)
+					{
+					const double w            = (JMin(x1, sx + 1.0) - JMax(x0, (double) sx)) * h;
+					const unsigned long pixel = src[ srcWidth * sy + sx ];
+					const double alpha        = ((pixel >> 24) & 0xFF) * w;
+
+					a += alpha;
+					r += ((pixel >> 16) & 0xFF) * alpha;
+					g += ((pixel >> 8)  & 0xFF) * alpha;
+					b += (pixel & 0xFF) * alpha;
+					}
+				}
+
+			unsigned long result = 0;
+			if (a > 0.0)
+				{
+				result = (JMin(JRound(a / area), 255L) << 24) |
+						 (JMin(JRound(r / a), 255L) << 16) |
+						 (JMin(JRound(g / a), 255L) << 8) |
+						  JMin(JRound(b / a), 255L);
+				}
+			dst[ dstWidth * y + x ] = result;
+			}
+		}
 }
 
 /******************************************************************************

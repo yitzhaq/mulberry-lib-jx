@@ -54,6 +54,7 @@ JXDirectSaveSource::JXDirectSaveSource
 
 	JXImage* icon = new JXImage(GetDisplay(), GetColormap(), jx_plain_file_small);
 	assert( icon != NULL );
+	icon = ScaleLayoutImage(icon);
 	icon->ConvertToRemoteStorage();
 	SetImage(icon, kJTrue);
 

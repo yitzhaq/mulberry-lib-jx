@@ -40,6 +40,7 @@ JXNewDirButton::JXNewDirButton
 {
 	itsFolderIcon = new JXImage(GetDisplay(), GetColormap(), jx_folder_small);
 	assert( itsFolderIcon != NULL );
+	itsFolderIcon = ScaleLayoutImage(itsFolderIcon);
 	itsFolderIcon->ConvertToRemoteStorage();
 
 	const JSize spaceWidth =

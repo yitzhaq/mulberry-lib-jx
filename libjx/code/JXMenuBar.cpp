@@ -533,6 +533,7 @@ JXMenuBar::WidthChanged()
 
 	JXImage* image = new JXImage(GetDisplay(), GetColormap(), jx_down_chevron);
 	assert( image != NULL );
+	image = ScaleLayoutImage(image);
 
 	JXTextMenu* overflowMenu =
 		new JXTextMenu(image, kJTrue, this, kFixedLeft, kFixedTop, 0,0, 10,10);

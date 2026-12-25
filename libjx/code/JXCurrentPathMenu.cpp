@@ -71,9 +71,11 @@ JXCurrentPathMenu::JXCurrentPathMenuX
 
 	itsFolderIcon = new JXImage(d, c, jx_folder_small);
 	assert( itsFolderIcon != NULL );
+	itsFolderIcon = ScaleLayoutImage(itsFolderIcon);
 
 	itsReadOnlyFolderIcon = new JXImage(d, c, jx_folder_read_only_small);
 	assert( itsReadOnlyFolderIcon != NULL );
+	itsReadOnlyFolderIcon = ScaleLayoutImage(itsReadOnlyFolderIcon);
 
 	// after creating icons
 

@@ -66,6 +66,7 @@ JXPathHistoryMenu::JXPathHistoryMenuX()
 {
 	JXImage* icon = new JXImage(GetDisplay(), GetColormap(), jx_folder_small);
 	assert( icon != NULL );
+	icon = ScaleLayoutImage(icon);
 	SetDefaultIcon(icon, kJTrue);
 }
 

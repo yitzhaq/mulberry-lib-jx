@@ -475,6 +475,7 @@ JXTextMenu::SetItemImage
 {
 	JXImage* image = new JXImage(GetDisplay(), GetColormap(), data);
 	assert( image != NULL );
+	image = ScaleLayoutImage(image);
 	SetItemImage(index, image, kJTrue);
 }
 

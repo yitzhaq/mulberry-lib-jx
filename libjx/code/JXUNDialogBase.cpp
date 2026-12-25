@@ -113,6 +113,7 @@ JXUNDialogBase::Init
 
 	JXImage* image = new JXImage(GetDisplay(), window->GetColormap(), xpm);
 	assert( image != NULL );
+	image = JXContainer::ScaleLayoutImage(image);
 	image->SetDefaultState(JXImage::kRemoteStorage);
 	image->ConvertToDefaultState();
 	icon->SetImage(image, kJTrue);

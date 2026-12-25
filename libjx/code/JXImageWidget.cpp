@@ -105,6 +105,7 @@ JXImageWidget::SetBitmap
 
 	itsImage = new JXImage(GetDisplay(), GetColormap(), bitmap, foreColor, backColor);
 	assert( itsImage != NULL );
+	itsImage = ScaleLayoutImage(itsImage);
 
 	itsOwnsImageFlag = kJTrue;
 
@@ -137,6 +138,7 @@ JXImageWidget::SetXPM
 
 	itsImage = new JXImage(GetDisplay(), GetColormap(), data);
 	assert( itsImage != NULL );
+	itsImage = ScaleLayoutImage(itsImage);
 
 	itsOwnsImageFlag = kJTrue;
 

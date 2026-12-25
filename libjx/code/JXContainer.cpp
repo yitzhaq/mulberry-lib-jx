@@ -48,6 +48,7 @@
 #include <JXCursorAnimationTask.h>
 #include <JXDNDManager.h>
 #include <JXHintManager.h>
+#include <JXImage.h>
 #include <jXUtil.h>
 #include <jXGlobals.h>
 #include <JString.h>
@@ -171,6 +172,10 @@ JXContainer::~JXContainer()
 	shrunk, since they already fit smaller text.  A size that is stored
 	so that it can be restored later is unscaled first.  Halves round
 	away from zero, so that a move by -x exactly undoes a move by x.
+	An image is replaced by a copy resampled to its scaled size, so that
+	it keeps its place in the layout, unless that size is at most one
+	pixel larger: then the image is kept, since resampling by a single
+	pixel only blurs it.
 
  ******************************************************************************/
 
@@ -220,6 +225,25 @@ JXContainer::UnscaleLayout
 {
 	return JRect(UnscaleLayout(rect.top), UnscaleLayout(rect.left),
 				 UnscaleLayout(rect.bottom), UnscaleLayout(rect.right));
+}
+
+JXImage*
+JXContainer::ScaleLayoutImage
+	(
+	JXImage* image
+	)
+{
+	const JCoordinate w = ScaleLayout(image->GetWidth());
+	const JCoordinate h = ScaleLayout(image->GetHeight());
+	if (w - image->GetWidth() <= 1 && h - image->GetHeight() <= 1)
+		{
+		return image;
+		}
+
+	JXImage* scaled = new JXImage(*image, w, h);
+	assert( scaled != NULL );
+	delete image;
+	return scaled;
 }
 
 void

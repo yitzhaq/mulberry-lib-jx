@@ -98,21 +98,27 @@ JXDirTable::JXDirTable
 
 	itsFileIcon = new JXImage(d, c, jx_plain_file_small);
 	assert( itsFileIcon != NULL );
+	itsFileIcon = ScaleLayoutImage(itsFileIcon);
 
 	itsFolderIcon = new JXImage(d, c, jx_folder_small);
 	assert( itsFolderIcon != NULL );
+	itsFolderIcon = ScaleLayoutImage(itsFolderIcon);
 
 	itsReadOnlyFolderIcon = new JXImage(d, c, jx_folder_read_only_small);
 	assert( itsReadOnlyFolderIcon != NULL );
+	itsReadOnlyFolderIcon = ScaleLayoutImage(itsReadOnlyFolderIcon);
 
 	itsLockedFolderIcon = new JXImage(d, c, jx_folder_locked_small);
 	assert( itsLockedFolderIcon != NULL );
+	itsLockedFolderIcon = ScaleLayoutImage(itsLockedFolderIcon);
 
 	itsExecIcon = new JXImage(d, c, jx_executable_small);
 	assert( itsExecIcon != NULL );
+	itsExecIcon = ScaleLayoutImage(itsExecIcon);
 
 	itsUnknownIcon = new JXImage(d, c, jx_unknown_file_small);
 	assert( itsUnknownIcon != NULL );
+	itsUnknownIcon = ScaleLayoutImage(itsUnknownIcon);
 
 	itsIgnoreSelChangesFlag = kJFalse;
 	SetSelectionBehavior(itsAllowSelectMultipleFlag, kJTrue);
