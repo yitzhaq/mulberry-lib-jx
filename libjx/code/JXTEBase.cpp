@@ -304,7 +304,7 @@ JXTEBase::JXTEBase
 	JXScrollableWidget(scrollbarSet, enclosure, hSizing, vSizing, x,y, w,h),
 	JTextEditor(type, breakCROnly, pasteStyledText, kJFalse,
 				GetFontManager(), GetColormap(),
-				(GetColormap())->GetRedColor(),					// caret
+				(GetColormap())->GetBlackColor(),				// caret
 				(GetColormap())->GetDefaultSelectionColor(),	// selection filled
 				(GetColormap())->GetBlueColor(),				// selection outline
 				(GetColormap())->GetBlackColor(),				// drag
@@ -348,6 +348,7 @@ JXTEBase::JXTEBase
 		{
 		WantInput(kJTrue);
 		SetDefaultCursor(kJXTextEditCursor);
+		SetCaretWidth(ScaleLayout(1));
 		}
 }
 

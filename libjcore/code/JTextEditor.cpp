@@ -288,6 +288,7 @@ JTextEditor::JTextEditor
 	itsHeight          = 0;
 	itsGUIWidth        = itsWidth;
 	itsLeftMarginWidth = kDefLeftMarginWidth;
+	itsCaretWidth      = 1;
 	itsDefTabWidth     = 36;	// 1/2 inch
 	itsMaxWordWidth    = 0;
 
@@ -386,6 +387,7 @@ JTextEditor::JTextEditor
 	itsHeight          = source.itsHeight;
 	itsGUIWidth        = source.itsGUIWidth;
 	itsLeftMarginWidth = source.itsLeftMarginWidth;
+	itsCaretWidth      = source.itsCaretWidth;
 	itsDefTabWidth     = source.itsDefTabWidth;
 	itsMaxWordWidth    = source.itsMaxWordWidth;
 
@@ -3389,7 +3391,8 @@ JTextEditor::TESetLeftMarginWidth
 	const JCoordinate origWidth
 	)
 {
-	const JCoordinate width = JMax((JCoordinate) kMinLeftMarginWidth, origWidth);
+	// room for the caret left of the first character
+	const JCoordinate width = JMax(kMinLeftMarginWidth + itsCaretWidth - 1, origWidth);
 
 	if (width != itsLeftMarginWidth)
 		{
@@ -3397,6 +3400,36 @@ JTextEditor::TESetLeftMarginWidth
 		itsLeftMarginWidth = width;
 		itsGUIWidth       -= itsLeftMarginWidth;
 		TEGUIWidthChanged();
+		}
+}
+
+/******************************************************************************
+ Caret width
+
+	The caret is drawn this many pixels wide, growing to the left.  The
+	left margin is kept wide enough to show it before the first character.
+
+ ******************************************************************************/
+
+JCoordinate
+JTextEditor::GetCaretWidth()
+	const
+{
+	return itsCaretWidth;
+}
+
+void
+JTextEditor::SetCaretWidth
+	(
+	const JCoordinate width
+	)
+{
+	const JCoordinate w = JMax((JCoordinate) 1, width);
+	if (w != itsCaretWidth)
+		{
+		itsCaretWidth = w;
+		TESetLeftMarginWidth(itsLeftMarginWidth);
+		TERefreshCaret(itsCaretLoc);
 		}
 }
 
@@ -8050,7 +8083,10 @@ JTextEditor::TEDrawCaret
 
 	const JColorIndex savedColor = p.GetPenColor();
 	p.SetPenColor(itsCaretColor);
-	p.Line(x,y1, x,y2);
+	for (JCoordinate i=0; i<itsCaretWidth; i++)
+		{
+		p.Line(x-i,y1, x-i,y2);
+		}
 	p.SetPenColor(savedColor);
 }
 

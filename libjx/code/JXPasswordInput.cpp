@@ -101,7 +101,8 @@ JXPasswordInput::Draw
 	const JBoolean active = TEIsActive();
 	const JBoolean hasSel = HasSelection();
 
-	p.ShiftOrigin(kMinLeftMarginWidth, 0);
+	const JCoordinate leftMargin = TEGetLeftMarginWidth();
+	p.ShiftOrigin(leftMargin, 0);
 
 	// fake selection
 
@@ -154,12 +155,15 @@ JXPasswordInput::Draw
 		const JCoordinate x = p.GetStringWidth(*itsFakeString);
 
 		p.SetPenColor(GetCaretColor());
-		p.Line(x, 1, x, p.GetLineHeight());
+		for (JCoordinate i=0; i<GetCaretWidth(); i++)
+			{
+			p.Line(x-i, 1, x-i, p.GetLineHeight());
+			}
 		}
 
 	// clean up
 
-	p.ShiftOrigin(-kMinLeftMarginWidth, 0);
+	p.ShiftOrigin(-leftMargin, 0);
 }
 
 /******************************************************************************

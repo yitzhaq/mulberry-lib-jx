@@ -11,6 +11,7 @@
 #include <JXFontManager.h>
 #include <JXDisplay.h>
 #include <JXColormap.h>
+#include <JXContainer.h>
 #include <jXGlobals.h>
 #include <jXConstants.h>
 #include <JPtrArray-JString.h>
@@ -1175,7 +1176,7 @@ JXFontManager::GetLineHeight
 	// Look for underline types
 	if (style.underlineType == JFontStyle::plain_Underline)
 	{
-		const JSize underlineThickness = GetUnderlineThickness(size);
+		const JSize underlineThickness = JXContainer::ScaleLayout(GetUnderlineThickness(size));
 		if (((JSize) *descent) < 2 * underlineThickness * style.underlineCount)
 			{
 			*descent = 2 * underlineThickness * style.underlineCount;
@@ -1183,9 +1184,10 @@ JXFontManager::GetLineHeight
 	}
 	else
 	{
-		// Special underline types always have height 3
-		if (((JSize) *descent) < 3)
-			*descent = 3;
+		// Special underline types always have height 2 plus their stroke (3 at 96 dpi)
+		const JCoordinate height = 2 + JXContainer::ScaleLayout(1);
+		if (*descent < height)
+			*descent = height;
 	}
 
 	return (*ascent + *descent);

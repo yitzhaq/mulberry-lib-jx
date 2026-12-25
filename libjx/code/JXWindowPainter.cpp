@@ -18,6 +18,7 @@
 #include <JXGC.h>
 #include <JXColormap.h>
 #include <JXImage.h>
+#include <JXContainer.h>
 #include <jXUtil.h>
 #include <JFontManager.h>
 #include <JString.h>
@@ -378,7 +379,7 @@ JXWindowPainter::String
 		const JCoordinate w =
 			fontMgr->GetCharWidth(fontID, fontSize, fontStyle, str[uIndex-1]);
 
-		const JCoordinate lineWidth = fontMgr->GetUnderlineThickness(fontSize);
+		const JCoordinate lineWidth = JXContainer::ScaleLayout(fontMgr->GetUnderlineThickness(fontSize));
 		const JCoordinate yu        = y + JLFloor(1.5 * lineWidth);
 
 		itsGC->SetDrawingColor(fontStyle.color);
@@ -599,7 +600,7 @@ JXWindowPainter::String16
 		const JCoordinate w =
 			fontMgr->GetCharWidth16(fontID, fontSize, fontStyle, str[uIndex-1]);
 
-		const JCoordinate lineWidth = fontMgr->GetUnderlineThickness(fontSize);
+		const JCoordinate lineWidth = JXContainer::ScaleLayout(fontMgr->GetUnderlineThickness(fontSize));
 		const JCoordinate yu        = y + JLFloor(1.5 * lineWidth);
 
 		itsGC->SetDrawingColor(fontStyle.color);
@@ -789,7 +790,7 @@ JXWindowPainter::StyleString
 
 		if (fontStyle.underlineCount > 0)
 			{
-			const JSize ulWidth = fontManager->GetUnderlineThickness(fontSize);
+			const JSize ulWidth = JXContainer::ScaleLayout(fontManager->GetUnderlineThickness(fontSize));
 			SetLineWidth(ulWidth);
 
 			// Look for special underline types
@@ -798,19 +799,21 @@ JXWindowPainter::StyleString
 				// Draw in red
 				SetPenColor(GetXColormap()->GetRedColor());
 
-				// Layout:
+				// Layout (u = ScaleLayout(1): the stroke and the width of each step;
+				// the steps stay 1 pixel high so the wave fits the font's descent):
 				//
-				// x mod 4		0123
+				// x/u mod 4	0123
 				//               *
 				//              * *
 				//                 *
 				//
 				// y offset     0-0+0
+				const JCoordinate u = JXContainer::ScaleLayout(1);
 				JCoordinate yu = JLFloor(y + 1.5 * ulWidth);	// thick line is centered on path
 				for (JCoordinate xpos=x; xpos<=x+(JCoordinate)strWidth; xpos++)
 					{
 					JCoordinate ypos = yu;
-					switch(xpos % 4)
+					switch((xpos / u) % 4)
 					{
 					case 1:
 						ypos--;
@@ -820,7 +823,10 @@ JXWindowPainter::StyleString
 						break;
 					default:;
 					}
-					Point(xpos, ypos);
+					for (JCoordinate i=0; i<u; i++)
+						{
+						Point(xpos, ypos+i);
+						}
 					}
 			}
 			
@@ -838,7 +844,7 @@ JXWindowPainter::StyleString
 
 		if (fontStyle.strike)
 			{
-			const JSize strikeWidth = fontManager->GetStrikeThickness(fontSize);
+			const JSize strikeWidth = JXContainer::ScaleLayout(fontManager->GetStrikeThickness(fontSize));
 			const JCoordinate ys    = y - ascent/2;		// thick line is centered on path
 			SetLineWidth(strikeWidth);
 			Line(x,ys, x+strWidth,ys);
@@ -888,7 +894,7 @@ JXWindowPainter::StyleString16
 
 		if (fontStyle.underlineCount > 0)
 			{
-			const JSize ulWidth = fontManager->GetUnderlineThickness(fontSize);
+			const JSize ulWidth = JXContainer::ScaleLayout(fontManager->GetUnderlineThickness(fontSize));
 			SetLineWidth(ulWidth);
 
 			// Look for special underline types
@@ -897,19 +903,21 @@ JXWindowPainter::StyleString16
 				// Draw in red
 				SetPenColor(GetXColormap()->GetRedColor());
 
-				// Layout:
+				// Layout (u = ScaleLayout(1): the stroke and the width of each step;
+				// the steps stay 1 pixel high so the wave fits the font's descent):
 				//
-				// x mod 4		0123
+				// x/u mod 4	0123
 				//               *
 				//              * *
 				//                 *
 				//
 				// y offset     0-0+0
+				const JCoordinate u = JXContainer::ScaleLayout(1);
 				JCoordinate yu = JLFloor(y + 1.5 * ulWidth);	// thick line is centered on path
 				for (JCoordinate xpos=x; xpos<=x+(JCoordinate)strWidth; xpos++)
 					{
 					JCoordinate ypos = yu;
-					switch(xpos % 4)
+					switch((xpos / u) % 4)
 					{
 					case 1:
 						ypos--;
@@ -919,7 +927,10 @@ JXWindowPainter::StyleString16
 						break;
 					default:;
 					}
-					Point(xpos, ypos);
+					for (JCoordinate i=0; i<u; i++)
+						{
+						Point(xpos, ypos+i);
+						}
 					}
 			}
 			
@@ -937,7 +948,7 @@ JXWindowPainter::StyleString16
 
 		if (fontStyle.strike)
 			{
-			const JSize strikeWidth = fontManager->GetStrikeThickness(fontSize);
+			const JSize strikeWidth = JXContainer::ScaleLayout(fontManager->GetStrikeThickness(fontSize));
 			const JCoordinate ys    = y - ascent/2;		// thick line is centered on path
 			SetLineWidth(strikeWidth);
 			Line(x,ys, x+strWidth,ys);

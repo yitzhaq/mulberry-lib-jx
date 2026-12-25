@@ -496,6 +496,8 @@ public:
 
 	JColorIndex	GetCaretColor() const;
 	void		SetCaretColor(const JColorIndex color);
+	JCoordinate	GetCaretWidth() const;
+	void		SetCaretWidth(const JCoordinate width);
 	virtual JColorIndex	GetSelectionColor() const;
 	void		SetSelectionColor(const JColorIndex color);
 	virtual JColorIndex	GetSelectionOutlineColor() const;
@@ -754,6 +756,7 @@ private:
 	JCoordinate					itsHeight;			// pixels
 	JCoordinate					itsGUIWidth;		// pixels -- available width of widget aperture
 	JCoordinate					itsLeftMarginWidth;	// pixels
+	JCoordinate					itsCaretWidth;		// pixels
 	JCoordinate					itsDefTabWidth;		// pixels
 	JCoordinate					itsMaxWordWidth;	// pixels -- widest single word; only if word wrap
 	JArray<JIndex>*				itsLineStarts;		// index of first character on each line
