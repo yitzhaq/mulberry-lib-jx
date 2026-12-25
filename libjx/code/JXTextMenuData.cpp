@@ -1306,6 +1306,13 @@ JXTextMenuData::ConfigureTable
 				itsMaxImageWidth = JMax(itsMaxImageWidth, (itemData.image)->GetWidth());
 				}
 
+			if (itemData.imageID != 0)
+				{
+				const JCoordinate iconSize = JXWidget::ScaleLayout(JXTextMenuTable::kIconSize);
+				h = JMax(h, iconSize);
+				itsMaxImageWidth = JMax(itsMaxImageWidth, iconSize);
+				}
+
 			if (itemData.nmShortcut != NULL)
 				{
 				JFontStyle style;

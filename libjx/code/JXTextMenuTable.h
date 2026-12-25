@@ -29,6 +29,7 @@ public:
 		kHNMSMarginWidth    = 10,
 		kSeparatorHeight    = 10,						// must be even
 		kHilightBorderWidth = kJXDefaultBorderWidth,
+		kIconSize           = 16,						// image given by ID
 
 		kCheckboxColumnIndex = 1,
 		kImageColumnIndex,
