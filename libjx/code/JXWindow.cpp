@@ -15,6 +15,7 @@
 #include <JXWindowDirector.h>
 #include <JXMenuManager.h>
 #include <JXDNDManager.h>
+#include <JXSelectionManager.h>
 #include <JXHintManager.h>
 #include <JXWidget.h>
 #include <JXTextMenu.h>
@@ -219,11 +220,7 @@ JXWindow::JXWindow
 
 	// set window properties
 
-	const JCharacter* t = itsTitle.GetCString();
-
-	XTextProperty windowName;
-	const int ok = XStringListToTextProperty((char**) &t, 1, &windowName);
-	assert( ok );
+	SetWMTitle();
 
 	XSizeHints sizeHints;
 	sizeHints.flags  = PSize;
@@ -236,10 +233,8 @@ JXWindow::JXWindow
 	wmHints.input         = True;
 
 	const JCharacter* argv = theDefaultWMCommand;
-	XSetWMProperties(*itsDisplay, itsXWindow, &windowName, &windowName,
+	XSetWMProperties(*itsDisplay, itsXWindow, NULL, NULL,
 					 (char**) &argv, 1, &sizeHints, &wmHints, NULL);
-
-	XFree(windowName.value);
 
 	// create JXDNDAware property for Drag-And-Drop
 
@@ -343,19 +338,50 @@ JXWindow::SetTitle
 {
 	itsTitle = title;
 	AdjustTitle();
+	SetWMTitle();
 
+	Broadcast(TitleChanged());
+}
+
+/******************************************************************************
+ SetWMTitle (private)
+
+	Newer window managers look at _NET_WM_NAME first.  It is always UTF-8.
+
+ ******************************************************************************/
+
+void
+JXWindow::SetWMTitle()
+{
 	const JCharacter* t = itsTitle.GetCString();
 
 	XTextProperty windowName;
-	const int ok = XStringListToTextProperty((char**) &t, 1, &windowName);
-	assert( ok );
+
+#ifdef _J_USE_UTF8_STRINGS
+	// this fails if X does not know the locale
+	if (Xutf8TextListToTextProperty(*itsDisplay, (char**) &t, 1,
+									XStdICCTextStyle, &windowName) < 0)
+#endif
+		{
+		const int ok = XStringListToTextProperty((char**) &t, 1, &windowName);
+		assert( ok );
+		}
 
 	XSetWMName(*itsDisplay, itsXWindow, &windowName);
 	XSetWMIconName(*itsDisplay, itsXWindow, &windowName);
 
 	XFree(windowName.value);
 
-	Broadcast(TitleChanged());
+#ifdef _J_USE_UTF8_STRINGS
+	const Atom utf8Type = (GetSelectionManager())->GetUTF8StringXAtom();
+
+	XChangeProperty(*itsDisplay, itsXWindow, itsDisplay->GetNetWMNameXAtom(),
+					utf8Type, 8, PropModeReplace,
+					(unsigned char*) t, itsTitle.GetLength());
+	XChangeProperty(*itsDisplay, itsXWindow, itsDisplay->GetNetWMIconNameXAtom(),
+					utf8Type, 8, PropModeReplace,
+					(unsigned char*) t, itsTitle.GetLength());
+#endif
 }
 
 /******************************************************************************

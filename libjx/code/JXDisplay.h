@@ -134,6 +134,8 @@ public:
 	Atom	GetDeleteWindowXAtom() const;
 	Atom	GetSaveYourselfXAtom() const;
 	Atom	GetWMStateXAtom() const;
+	Atom	GetNetWMNameXAtom() const;
+	Atom	GetNetWMIconNameXAtom() const;
 
 	// called by Menu objects
 
@@ -257,6 +259,8 @@ private:
 	Atom	itsDeleteWindowXAtom;
 	Atom	itsSaveYourselfXAtom;
 	Atom	itsWMStateXAtom;
+	Atom	itsNetWMNameXAtom;
+	Atom	itsNetWMIconNameXAtom;
 
 private:
 
@@ -639,6 +643,20 @@ JXDisplay::GetWMStateXAtom()
 	const
 {
 	return itsWMStateXAtom;
+}
+
+inline Atom
+JXDisplay::GetNetWMNameXAtom()
+	const
+{
+	return itsNetWMNameXAtom;
+}
+
+inline Atom
+JXDisplay::GetNetWMIconNameXAtom()
+	const
+{
+	return itsNetWMIconNameXAtom;
 }
 
 /******************************************************************************

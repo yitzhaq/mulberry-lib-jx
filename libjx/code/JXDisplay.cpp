@@ -71,6 +71,8 @@ static const JCharacter* kWMStateXAtomName      = "WM_STATE";
 static const JCharacter* kWMProtocolsXAtomName  = "WM_PROTOCOLS";
 static const JCharacter* kDeleteWindowXAtomName = "WM_DELETE_WINDOW";
 static const JCharacter* kSaveYourselfXAtomName = "WM_SAVE_YOURSELF";
+static const JCharacter* kNetWMNameXAtomName     = "_NET_WM_NAME";
+static const JCharacter* kNetWMIconNameXAtomName = "_NET_WM_ICON_NAME";
 
 // JBroadcaster message types
 
@@ -162,6 +164,8 @@ JXDisplay::JXDisplay
 	itsWMProtocolsXAtom  = RegisterXAtom(kWMProtocolsXAtomName);
 	itsDeleteWindowXAtom = RegisterXAtom(kDeleteWindowXAtomName);
 	itsSaveYourselfXAtom = RegisterXAtom(kSaveYourselfXAtomName);
+	itsNetWMNameXAtom     = RegisterXAtom(kNetWMNameXAtomName);
+	itsNetWMIconNameXAtom = RegisterXAtom(kNetWMIconNameXAtomName);
 
 	CreateBuiltInCursor("XC_left_ptr", XC_left_ptr);
 	CreateBuiltInCursor("XC_xterm",    XC_xterm);

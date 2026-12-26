@@ -453,6 +453,7 @@ private:
 	void	SetWindowStateHint(const int initial_state);
 
 	void	AdjustTitle();
+	void	SetWMTitle();
 
 	void	UpdateChildWindowList(const Window xWindow, const JBoolean add);
 	void	SetChildWindowGeometry(const Window xWindow, const JRect& geom);
