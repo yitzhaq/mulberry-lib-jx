@@ -429,6 +429,11 @@ JString16::ToUTF8() const
 	while(*p)
 	{
 		wchar_t wp = *p++;
+		if (JIsCharacterPair(wp, *p))
+			{
+			wp = 0x10000 + ((wp - 0xd800) << 10) + (*p++ - 0xdc00);
+			}
+
 		if (wp < 0x80)
 		{
 			// Write 1 to buffer
@@ -444,10 +449,25 @@ JString16::ToUTF8() const
 			c = 0x80 | (wp & 0x3f);
 			sout.put(c);
 		}
-		else // if (wp < 0x10000)
+		else if (wp < 0x10000)
 		{
 			// Write 3 to buffer
 			unsigned char c = 0xe0 | (wp >> 12);
+			sout.put(c);
+
+			c = 0x80 | ((wp >> 6) & 0x3f);
+			sout.put(c);
+
+			c = 0x80 | (wp & 0x3f);
+			sout.put(c);
+		}
+		else
+		{
+			// Write 4 to buffer
+			unsigned char c = 0xf0 | (wp >> 18);
+			sout.put(c);
+
+			c = 0x80 | ((wp >> 12) & 0x3f);
 			sout.put(c);
 
 			c = 0x80 | ((wp >> 6) & 0x3f);
@@ -489,7 +509,13 @@ JString16::FromUTF8(const JCharacter* utf8)
 		if (charlen == 0)
 		{
 			// Determine length of utf8 encoded wchar_t
-			if ((*p & 0xf0 ) == 0xe0)
+			if (((*p & 0xf8 ) == 0xf0) && ((p[1] & 0xc0) == 0x80) &&
+				((p[2] & 0xc0) == 0x80) && ((p[3] & 0xc0) == 0x80))
+			{
+				charlen = 4;
+				mask = 0x07;
+			}
+			else if ((*p & 0xf0 ) == 0xe0)
 			{
 				charlen = 3;
 				mask = 0x0f;
@@ -519,7 +545,17 @@ JString16::FromUTF8(const JCharacter* utf8)
 		// Reduce byte remaining count and write it out if done
 		if (!--charlen)
 		{
-			if ((wc != 0xfffe) && !((wc >= 0xd800) && (wc < 0xe000)))
+			if ((wc >= 0x10000) && (wc < 0x110000))
+			{
+				// Write as lead and second character
+				const JCharacter16 pair[2] =
+				{
+					static_cast<JCharacter16>(0xd800 | ((wc - 0x10000) >> 10)),
+					static_cast<JCharacter16>(0xdc00 | (wc & 0x03ff))
+				};
+				sout.write(reinterpret_cast<const char*>(pair), sizeof(pair));
+			}
+			else if ((wc != 0) && (wc < 0x10000) && (wc != 0xfffe) && !((wc >= 0xd800) && (wc < 0xe000)))
 			{
 #if __BYTE_ORDER == __BIG_ENDIAN
 				sout.put((wc & 0xFF00) >> 8);
@@ -1923,7 +1959,20 @@ JMatchCase
 	Replacements for isalpha(), etc. that understand European letters.
 	setlocale() makes most of the standard functions work correctly.
 
+	JIsCharacterPair() returns kJTrue if the two values together are one
+	character that does not fit in 16 bits.
+
  ******************************************************************************/
+
+JBoolean
+JIsCharacterPair
+	(
+	const JCharacter16 c1,
+	const JCharacter16 c2
+	)
+{
+	return JI2B( 0xd800 <= c1 && c1 < 0xdc00 && 0xdc00 <= c2 && c2 < 0xe000 );
+}
 
 JBoolean
 JIsPrint

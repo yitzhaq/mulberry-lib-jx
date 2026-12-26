@@ -295,6 +295,8 @@ JBoolean	JCopyMaxN(const JCharacter16* source, const JIndex maxBytes,
 JBoolean	JMatchCase(const JCharacter16* source, const JIndexRange& sourceRange,
 					   JCharacter16* dest, const JIndexRange& destRange);
 
+JBoolean	JIsCharacterPair(const JCharacter16 c1, const JCharacter16 c2);
+
 JBoolean	JIsPrint(const JCharacter16 c);
 JBoolean	JIsAlnum(const JCharacter16 c);
 JBoolean	JIsAlpha(const JCharacter16 c);
