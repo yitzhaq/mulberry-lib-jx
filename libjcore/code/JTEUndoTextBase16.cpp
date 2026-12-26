@@ -122,7 +122,7 @@ JTEUndoTextBase16::PrependToSave
 	JTextEditor16* te = GetTE();
 
 	const JString16& text = te->GetText16();
-	const JCharacter c  = text.GetCharacter(index-1);
+	const JCharacter16 c  = text.GetCharacter(index-1);
 
 	const JTextEditor16::Font f = te->GetFont(index-1);
 
@@ -146,7 +146,7 @@ JTEUndoTextBase16::AppendToSave
 	JTextEditor16* te = GetTE();
 
 	const JString16& text = te->GetText16();
-	const JCharacter c  = text.GetCharacter(index);
+	const JCharacter16 c  = text.GetCharacter(index);
 
 	const JTextEditor16::Font f = te->GetFont(index);
 
