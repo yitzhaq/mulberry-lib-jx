@@ -28,7 +28,7 @@ public:
 
 	void	HandleCharacter();
 	void	HandleDelete();
-	void	HandleFwdDelete();
+	void	HandleFwdDelete(const JSize count);
 
 	void	HandleCharacters(const JSize count);
 	void	HandleAutoIndentDelete(const JIndex firstChar, const JIndex lastChar);

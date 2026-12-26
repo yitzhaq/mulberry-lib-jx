@@ -93,16 +93,23 @@ JTEUndoTyping16::HandleDelete()
 /******************************************************************************
  HandleFwdDelete
 
-	Call this -before- deleting the character.
+	Call this -before- deleting the characters.
 
  ******************************************************************************/
 
 void
-JTEUndoTyping16::HandleFwdDelete()
+JTEUndoTyping16::HandleFwdDelete
+	(
+	const JSize count
+	)
 {
 	assert( IsActive() );
 
-	AppendToSave((GetTE())->GetInsertionIndex());
+	const JIndex firstChar = (GetTE())->GetInsertionIndex();
+	for (JIndex i=0; i<count; i++)
+		{
+		AppendToSave(firstChar + i);
+		}
 }
 
 /******************************************************************************

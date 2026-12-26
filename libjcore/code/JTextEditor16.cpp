@@ -7384,7 +7384,7 @@ JTextEditor16::TEHandleKeyPress
 		{
 		if (itsCaretLoc.charIndex > 1)
 			{
-			SetCaretLocation(itsCaretLoc.charIndex-1);
+			SetCaretLocation(GetPrevCharIndex(itsCaretLoc.charIndex));
 			}
 		else
 			{
@@ -7425,7 +7425,7 @@ JTextEditor16::TEHandleKeyPress
 		{
 		if (itsCaretLoc.charIndex <= bufLength)
 			{
-			SetCaretLocation(itsCaretLoc.charIndex+1);
+			SetCaretLocation(GetNextCharIndex(itsCaretLoc.charIndex));
 			}
 		else
 			{
@@ -7506,12 +7506,13 @@ JTextEditor16::TEHandleKeyPress
 		{
 		JBoolean isNew;
 		JTEUndoTyping16* typingUndo = GetTypingUndo(&isNew);
-		typingUndo->HandleDelete();
+		const JIndex startIndex = GetPrevCharIndex(itsCaretLoc.charIndex);
+		typingUndo->HandleAutoIndentDelete(startIndex, itsCaretLoc.charIndex-1);
 
 		const Font f = itsStyles->GetElement(itsCaretLoc.charIndex-1);	// preserve font
-		DeleteText(itsCaretLoc.charIndex-1, itsCaretLoc.charIndex-1);
-		Recalc(itsCaretLoc.charIndex-1, 1, kJTrue, kJFalse);
-		SetCaretLocation(itsCaretLoc.charIndex-1);
+		DeleteText(startIndex, itsCaretLoc.charIndex-1);
+		Recalc(startIndex, 1, kJTrue, kJFalse);
+		SetCaretLocation(startIndex);
 		if (itsPasteStyledTextFlag)
 			{
 			itsInsertionFont = f;
@@ -7531,9 +7532,10 @@ JTextEditor16::TEHandleKeyPress
 		{
 		JBoolean isNew;
 		JTEUndoTyping16* typingUndo = GetTypingUndo(&isNew);
-		typingUndo->HandleFwdDelete();
+		const JIndex endIndex = GetNextCharIndex(itsCaretLoc.charIndex) - 1;
+		typingUndo->HandleFwdDelete(endIndex - itsCaretLoc.charIndex + 1);
 
-		DeleteText(itsCaretLoc.charIndex, itsCaretLoc.charIndex);
+		DeleteText(itsCaretLoc.charIndex, endIndex);
 		Recalc(itsCaretLoc, 1, kJTrue, kJFalse);
 		SetCaretLocation(itsCaretLoc.charIndex);
 
@@ -9056,6 +9058,48 @@ JTextEditor16::GetLineTop
 }
 
 /******************************************************************************
+ GetPrevCharIndex (private)
+
+	Returns the index of the character in front of the given index.  This
+	is not always the previous index, because a character that does not fit
+	in 16 bits is stored as two.
+
+ ******************************************************************************/
+
+JIndex
+JTextEditor16::GetPrevCharIndex
+	(
+	const JIndex charIndex
+	)
+	const
+{
+	return (charIndex > 2 &&
+			JIsCharacterPair(itsBuffer->GetCharacter(charIndex-2),
+							 itsBuffer->GetCharacter(charIndex-1)) ?
+			charIndex-2 : charIndex-1);
+}
+
+/******************************************************************************
+ GetNextCharIndex (private)
+
+	Returns the index beyond the character at the given index.
+
+ ******************************************************************************/
+
+JIndex
+JTextEditor16::GetNextCharIndex
+	(
+	const JIndex charIndex
+	)
+	const
+{
+	return (charIndex < itsBuffer->GetLength() &&
+			JIsCharacterPair(itsBuffer->GetCharacter(charIndex),
+							 itsBuffer->GetCharacter(charIndex+1)) ?
+			charIndex+2 : charIndex+1);
+}
+
+/******************************************************************************
  GetCharLeft (private)
 
 	Returns the starting x coordinate of the specified character, excluding
@@ -9111,7 +9155,13 @@ JTextEditor16::GetCharWidth
 	const
 {
 	const JCharacter16 c = itsBuffer->GetCharacter(charLoc.charIndex);
-	if (c != '\t')
+	const JIndex next    = GetNextCharIndex(charLoc.charIndex);
+	const JIndex first   = GetPrevCharIndex(next);
+	if (next > first+1)
+		{
+		return GetStringWidth(first, next-1);
+		}
+	else if (c != '\t')
 		{
 		const Font f = itsStyles->GetElement(charLoc.charIndex);
 		return itsFontMgr->GetCharWidth16(f.id, f.size, f.style, c);
@@ -9920,7 +9970,7 @@ JTextEditor16::GetSubwordForLine
 
 	JIndex endIndex = 0;
 	CaretLocation caretLoc(0, lineIndex);
-	for (JIndex i=startIndex; i<=bufLength; i++)
+	for (JIndex i=startIndex; i<=bufLength; i=GetNextCharIndex(i))
 		{
 		caretLoc.charIndex   = i;
 		const JCoordinate dw = GetCharWidth(caretLoc);
@@ -10059,13 +10109,13 @@ JTextEditor16::CalcCaretLocation
 		// Offset to take into account alignment
 		JCoordinate x = GetCharLeft(CaretLocation(lineStart, lineIndex));
 		prevD = pt.x - x;
-		for (JIndex i=lineStart; i<=lineEnd; i++)
+		for (JIndex i=lineStart; i<=lineEnd; i=GetNextCharIndex(i))
 			{
 			x += GetCharWidth(CaretLocation(i, lineIndex));
 			const JCoordinate d = pt.x - x;
 			if (d == 0)
 				{
-				charIndex = i+1;
+				charIndex = GetNextCharIndex(i);
 				break;
 				}
 			else if (d < 0 && prevD <= -d)
@@ -10075,7 +10125,7 @@ JTextEditor16::CalcCaretLocation
 				}
 			else if (d < 0 && prevD > -d)
 				{
-				charIndex = i+1;
+				charIndex = GetNextCharIndex(i);
 				break;
 				}
 			prevD = d;

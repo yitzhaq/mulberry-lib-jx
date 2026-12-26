@@ -871,6 +871,9 @@ private:
 	JRect			CalcCaretRect(const CaretLocation& caretLoc) const;
 	void			TERefreshCaret(const CaretLocation& caretLoc);
 
+	JIndex	GetPrevCharIndex(const JIndex charIndex) const;
+	JIndex	GetNextCharIndex(const JIndex charIndex) const;
+
 	JCoordinate	GetCharLeft(const CaretLocation& charLoc) const;
 	JCoordinate	GetCharRight(const CaretLocation& charLoc) const;
 	JCoordinate	GetCharWidth(const CaretLocation& charLoc) const;
