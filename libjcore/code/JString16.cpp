@@ -701,8 +701,8 @@ JString16::TrimWhitespace()
 
 	// if there is no blank space to trim, we can stop now
 
-	if (!isspace(PrivateGetCharacter(1)) &&
-		!isspace(PrivateGetCharacter(itsStringLength)))
+	if (!JIsSpace(PrivateGetCharacter(1)) &&
+		!JIsSpace(PrivateGetCharacter(itsStringLength)))
 		{
 		return;
 		}
@@ -710,7 +710,7 @@ JString16::TrimWhitespace()
 	// find last non-blank character
 
 	JIndex lastCharIndex = itsStringLength;
-	while (lastCharIndex > 0 && isspace(PrivateGetCharacter(lastCharIndex)))
+	while (lastCharIndex > 0 && JIsSpace(PrivateGetCharacter(lastCharIndex)))
 		{
 		lastCharIndex--;
 		}
@@ -726,7 +726,7 @@ JString16::TrimWhitespace()
 	// find first non-blank character (it does exist since lastCharIndex > 0)
 
 	JIndex firstCharIndex = 1;
-	while (isspace(PrivateGetCharacter(firstCharIndex)))
+	while (JIsSpace(PrivateGetCharacter(firstCharIndex)))
 		{
 		firstCharIndex++;
 		}
@@ -1302,7 +1302,7 @@ JString16::ConvertToUInt
 		// We do not let strtoul() wrap negative numbers.
 
 		JIndex i=0;
-		while (i < length && isspace(str[i]))
+		while (i < length && JIsSpace(str[i]))
 			{
 			i++;
 			}
@@ -1344,7 +1344,7 @@ JString16::IsHexValue
 	)
 {
 	JIndex i=0;
-	while (i < length && isspace(str[i]))
+	while (i < length && JIsSpace(str[i]))
 		{
 		i++;
 		}
@@ -1377,7 +1377,7 @@ JString16::CompleteConversion
 	const JCharacter16* endPtr = startPtr + length;
 	while (convEndPtr < endPtr)
 		{
-		if (!isspace(*convEndPtr))
+		if (!JIsSpace(*convEndPtr))
 			{
 			return kJFalse;
 			}
@@ -1958,6 +1958,7 @@ JMatchCase
 
 	Replacements for isalpha(), etc. that understand European letters.
 	setlocale() makes most of the standard functions work correctly.
+	They are only defined for 8-bit characters.
 
 	JIsCharacterPair() returns kJTrue if the two values together are one
 	character that does not fit in 16 bits.
@@ -1980,7 +1981,16 @@ JIsPrint
 	const JCharacter16 c
 	)
 {
-	return JI2B( isprint(c) /* || (c & 0x80) */ );
+	return JI2B( c < 256 && isprint(c) /* || (c & 0x80) */ );
+}
+
+JBoolean
+JIsSpace
+	(
+	const JCharacter16 c
+	)
+{
+	return JI2B( c < 256 && isspace(c) );
 }
 
 JBoolean
@@ -1989,7 +1999,7 @@ JIsAlnum
 	const JCharacter16 c
 	)
 {
-	return JI2B( JIsAlpha(c) || isdigit(c) );
+	return JI2B( JIsAlpha(c) || (c < 256 && isdigit(c)) );
 }
 
 JBoolean
@@ -2004,7 +2014,7 @@ JIsAlpha
 //		}
 //	else
 //		{
-		return JI2B( isalpha(c) );
+		return JI2B( c < 256 && isalpha(c) );
 //		}
 }
 
@@ -2020,7 +2030,7 @@ JIsUpper
 //		}
 //	else
 //		{
-		return JI2B( isupper(c) );
+		return JI2B( c < 256 && isupper(c) );
 //		}
 }
 
@@ -2036,7 +2046,7 @@ JIsLower
 //		}
 //	else
 //		{
-		return JI2B( islower(c) );
+		return JI2B( c < 256 && islower(c) );
 //		}
 }
 

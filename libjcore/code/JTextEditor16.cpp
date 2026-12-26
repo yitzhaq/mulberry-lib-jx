@@ -7698,7 +7698,7 @@ JTextEditor16::AutoIndent
 		while (1)
 			{
 			const JCharacter16 c = itsBuffer->GetCharacter(lastWSChar);
-			if ((c != ' ' && c != '\t') || lastWSChar > lastChar)		// can't use isspace() because '\n' stops us
+			if ((c != ' ' && c != '\t') || lastWSChar > lastChar)		// can't use JIsSpace() because '\n' stops us
 				{
 				lastWSChar--;
 				break;
@@ -8642,7 +8642,7 @@ JTextEditor16::GoToEndOfLine()
 		{
 		const JIndex lineIndex = GetLineForChar(itsSelection.last);
 		const JIndex charIndex = GetLineEnd(lineIndex);
-		if (isspace(itsBuffer->GetCharacter(charIndex)))
+		if (JIsSpace(itsBuffer->GetCharacter(charIndex)))
 			{
 			SetCaretLocation(charIndex);
 			}
@@ -8660,7 +8660,7 @@ JTextEditor16::GoToEndOfLine()
 		{
 		const JIndex charIndex = GetLineEnd(itsCaretLoc.lineIndex);
 		const JCharacter16 c     = itsBuffer->GetCharacter(charIndex);
-		if (isspace(c) && (charIndex < itsBuffer->GetLength() || c == '\n'))
+		if (JIsSpace(c) && (charIndex < itsBuffer->GetLength() || c == '\n'))
 			{
 			SetCaretLocation(charIndex);
 			}
@@ -9860,7 +9860,7 @@ JTextEditor16::IncludeWhitespaceOnLine
 	while (endIndex <= bufLength)
 		{
 		const JCharacter16 c = itsBuffer->GetCharacter(endIndex);
-		if (!isspace(c))
+		if (!JIsSpace(c))
 			{
 			break;
 			}
@@ -9934,7 +9934,7 @@ JTextEditor16::LocateNextWhitespace
 	for (JIndex i=*startIndex; i<=bufLength; i++)
 		{
 		const JCharacter16 c = itsBuffer->GetCharacter(i);
-		if ((!itsBreakCROnlyFlag && isspace(c)) ||
+		if ((!itsBreakCROnlyFlag && JIsSpace(c)) ||
 			( itsBreakCROnlyFlag && c == '\n'))
 			{
 			*startIndex = i;
@@ -10014,7 +10014,7 @@ JTextEditor16::NoPrevWhitespaceOnLine
 	const JIndex firstChar = GetLineStart(startLoc.lineIndex);
 	for (JIndex i = startLoc.charIndex - 1; i>firstChar; i--)
 		{
-		if (isspace(str[i-1]))
+		if (JIsSpace(str[i-1]))
 			{
 			return kJFalse;
 			}
@@ -10094,7 +10094,7 @@ JTextEditor16::CalcCaretLocation
 
 	JIndex lineEnd = GetLineEnd(lineIndex);
 	if ((lineEnd < bufLength || EndsWithNewline()) &&	// ends with newline
-		isspace(itsBuffer->GetCharacter(lineEnd)))
+		JIsSpace(itsBuffer->GetCharacter(lineEnd)))
 		{
 		lineEnd--;
 		}
