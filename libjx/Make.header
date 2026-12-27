@@ -27,7 +27,6 @@ DEPENDFLAGS := ${J_COMPILER_DEPEND_FLAGS} \
 # make variables
 
 LOADLIBES := 
-LDFLAGS   := 
 
 #####
 

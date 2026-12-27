@@ -53,7 +53,6 @@ endif
 # make variables
 
 LOADLIBES := ${J_STD_LIBS}
-LDFLAGS   := 
 
 #####
 

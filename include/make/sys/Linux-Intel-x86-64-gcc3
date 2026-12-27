@@ -32,7 +32,7 @@ J_USE_UTF8_STRINGS := -D_J_USE_UTF8_STRINGS
 
 # This sets the optimization level
 
-J_OPTIMIZE_LEVEL := 0
+J_OPTIMIZE_LEVEL := 2
 
 # Comment this out if your system is not ELF.
 
@@ -97,9 +97,9 @@ LINKER := g++
 
 CC       := gcc
 CXX      := g++
-CPPFLAGS  = ${DEPENDFLAGS} -Wno-deprecated
-CFLAGS    = ${J_MAKE_NEEDS_OUTPUT_ARG} -fstack-clash-protection
-CXXFLAGS  = ${J_MAKE_NEEDS_OUTPUT_ARG} -fstack-clash-protection
+CPPFLAGS += ${DEPENDFLAGS} -Wno-deprecated
+CFLAGS   ?= ${J_MAKE_NEEDS_OUTPUT_ARG} ${J_OPTIMIZE_FLAGS}
+CXXFLAGS ?= ${J_MAKE_NEEDS_OUTPUT_ARG} ${J_OPTIMIZE_FLAGS}
 
 # libraries to link
 

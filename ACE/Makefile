@@ -3,7 +3,7 @@ JX_ROOT  := ..
 include ${JX_ROOT}/include/make/jx_constants
 include ${JX_ROOT}/include/make/jx_config
 
-ACE_MAKE_FLAGS := 
+ACE_MAKE_FLAGS := optimize=0
 
 ifeq (${J_USE_THREADS},yes)
   ACE_MAKE_FLAGS += threads=1
@@ -24,7 +24,7 @@ endif
 BEGIN_ACE_MAKE = \
     if { test -f ${ACE_ROOT}/ace/Makefile -o -f ${ACE_ROOT}/ace/GNUmakefile; } then \
         { \
-        cd ${ACE_ROOT}/ace; ${MAKE}
+        cd ${ACE_ROOT}/ace; CFLAGS="${CXXFLAGS}" ${MAKE}
 
 END_ACE_MAKE = \
     ; } \

@@ -37,7 +37,7 @@ DEPENDFLAGS := ${J_COMPILER_DEPEND_FLAGS} \
 
 LOADLIBES := ${J_ACE_LIBS} ${J_GCC_LIBS}
 ifdef J_BUILD_SHARED_LIB
-  LDFLAGS := -Xlinker -R/usr/lib/jxcb
+  LDFLAGS += -Xlinker -R/usr/lib/jxcb
 endif
 
 # JMemoryManager files

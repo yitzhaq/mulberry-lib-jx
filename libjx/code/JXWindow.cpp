@@ -4500,7 +4500,7 @@ JXWindow::GetNextMapOrExposeEvent
 
  ******************************************************************************/
 
-inline JBoolean
+JBoolean
 JXWindow::GetDockWindow
 	(
 	JXWindow** window

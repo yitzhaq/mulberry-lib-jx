@@ -36,7 +36,6 @@ endif
 # make variables
 
 LOADLIBES := ${ljcore} ${J_ACE_LIBS} ${J_GCC_LIBS}
-LDFLAGS   := 
 
 #####
 

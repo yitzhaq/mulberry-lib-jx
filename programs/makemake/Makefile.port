@@ -27,7 +27,6 @@ DEPENDFLAGS := ${J_COMPILER_DEPEND_FLAGS} \
 # make variables
 
 LOADLIBES := ${J_ACE_LIBS} ${J_GCC_LIBS}
-LDFLAGS   := 
 
 # JMemoryManager files
 
