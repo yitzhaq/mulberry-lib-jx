@@ -296,6 +296,9 @@ JBoolean	JMatchCase(const JCharacter16* source, const JIndexRange& sourceRange,
 					   JCharacter16* dest, const JIndexRange& destRange);
 
 JBoolean	JIsCharacterPair(const JCharacter16 c1, const JCharacter16 c2);
+JBoolean	JIsCombiningMark(const JCharacter16 c);
+JBoolean	JIsSequencePart(const JCharacter16 c);
+JSize		JGetCharacterLength(const JCharacter16* str, const JSize charCount);
 
 JBoolean	JIsPrint(const JCharacter16 c);
 JBoolean	JIsSpace(const JCharacter16 c);

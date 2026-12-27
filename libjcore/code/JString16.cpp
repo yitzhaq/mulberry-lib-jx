@@ -1954,6 +1954,23 @@ JMatchCase
 }
 
 /******************************************************************************
+ JIsFlagLetter (static private)
+
+	A flag is stored as the two letters of the country.
+
+ ******************************************************************************/
+
+static JBoolean
+JIsFlagLetter
+	(
+	const JCharacter16 c1,
+	const JCharacter16 c2
+	)
+{
+	return JI2B( c1 == 0xd83c && 0xdde6 <= c2 && c2 <= 0xddff );
+}
+
+/******************************************************************************
  Character types
 
 	Replacements for isalpha(), etc. that understand European letters.
@@ -1962,6 +1979,14 @@ JMatchCase
 
 	JIsCharacterPair() returns kJTrue if the two values together are one
 	character that does not fit in 16 bits.
+
+	JGetCharacterLength() returns the number of values used by the first
+	character of the string.  An emoji can be a sequence of several, and a
+	letter can be followed by its accents.
+	JIsSequencePart() returns kJFalse if the value can only be the first.
+
+	JIsCombiningMark() returns kJTrue if the value is an accent for the
+	letter in front of it.
 
  ******************************************************************************/
 
@@ -1973,6 +1998,72 @@ JIsCharacterPair
 	)
 {
 	return JI2B( 0xd800 <= c1 && c1 < 0xdc00 && 0xdc00 <= c2 && c2 < 0xe000 );
+}
+
+JBoolean
+JIsCombiningMark
+	(
+	const JCharacter16 c
+	)
+{
+	return JI2B( 0x0300 <= c && c <= 0x036f );
+}
+
+JBoolean
+JIsSequencePart
+	(
+	const JCharacter16 c
+	)
+{
+	return JI2B( JIsCombiningMark(c) ||
+				 (0xd800 <= c && c < 0xe000) || (0x2190 <= c && c < 0x2c00) ||
+				 (0xfe00 <= c && c <= 0xfe0f) || c == 0x200d || c == 0x20e3 );
+}
+
+JSize
+JGetCharacterLength
+	(
+	const JCharacter16*	str,
+	const JSize			charCount
+	)
+{
+	const JSize first = (charCount > 1 && JIsCharacterPair(str[0], str[1]) ? 2 : 1);
+
+	JSize length = first;
+	while (length < charCount)
+		{
+		const JCharacter16* next = str + length;
+		const JSize remaining    = charCount - length;
+		const JSize nextLength   = (remaining > 1 && JIsCharacterPair(next[0], next[1]) ? 2 : 1);
+
+		if (length == 2 && nextLength == 2 &&
+			JIsFlagLetter(str[0], str[1]) && JIsFlagLetter(next[0], next[1]))
+			{
+			return 4;
+			}
+		else if (JIsCombiningMark(next[0]) ||
+				 (0xfe00 <= next[0] && next[0] <= 0xfe0f) || next[0] == 0x20e3 ||
+				 (nextLength == 2 &&
+				  ((next[0] == 0xd83c && 0xdffb <= next[1] && next[1] <= 0xdfff) ||
+				   (next[0] == 0xdb40 && 0xdc20 <= next[1] && next[1] <= 0xdc7f))))
+			{
+			// accent, variation, key cap, skin tone, region
+			length += nextLength;
+			}
+		else if (next[0] == 0x200d && remaining > 1 &&
+				 ((0x2190 <= next[1] && next[1] < 0x2c00) ||
+				  (remaining > 2 && JIsCharacterPair(next[1], next[2]))))
+			{
+			// joined with another picture
+			length += (remaining > 2 && JIsCharacterPair(next[1], next[2]) ? 3 : 2);
+			}
+		else
+			{
+			break;
+			}
+		}
+
+	return length;
 }
 
 JBoolean

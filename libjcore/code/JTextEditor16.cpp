@@ -9062,7 +9062,7 @@ JTextEditor16::GetLineTop
 
 	Returns the index of the character in front of the given index.  This
 	is not always the previous index, because a character that does not fit
-	in 16 bits is stored as two.
+	in 16 bits is stored as two, and an emoji can be a sequence of several.
 
  ******************************************************************************/
 
@@ -9073,10 +9073,22 @@ JTextEditor16::GetPrevCharIndex
 	)
 	const
 {
-	return (charIndex > 2 &&
-			JIsCharacterPair(itsBuffer->GetCharacter(charIndex-2),
-							 itsBuffer->GetCharacter(charIndex-1)) ?
-			charIndex-2 : charIndex-1);
+	// find a character that cannot belong to a sequence
+
+	JIndex i = charIndex-1;
+	while (i > 1 && JIsSequencePart(itsBuffer->GetCharacter(i)))
+		{
+		i--;
+		}
+
+	JIndex prev = i;
+	while (i < charIndex)
+		{
+		prev = i;
+		i    = GetNextCharIndex(i);
+		}
+
+	return prev;
 }
 
 /******************************************************************************
@@ -9093,10 +9105,9 @@ JTextEditor16::GetNextCharIndex
 	)
 	const
 {
-	return (charIndex < itsBuffer->GetLength() &&
-			JIsCharacterPair(itsBuffer->GetCharacter(charIndex),
-							 itsBuffer->GetCharacter(charIndex+1)) ?
-			charIndex+2 : charIndex+1);
+	return charIndex + (charIndex < itsBuffer->GetLength() ?
+						JGetCharacterLength(itsBuffer->GetCString() + charIndex-1,
+											itsBuffer->GetLength() - charIndex+1) : 1);
 }
 
 /******************************************************************************
