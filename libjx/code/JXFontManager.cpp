@@ -59,6 +59,12 @@ JXFontManager::JXFontManager
 	itsAllFontNames  = NULL;
 	itsMonoFontNames = NULL;
 
+#ifdef _J_USE_XFT
+	itsEmojiStyle   = JXSubstituteFonts::kColorEmoji;
+	itsEmojiTextFn  = NULL;
+	itsPrintingFlag = kJFalse;
+#endif
+
 	JFontStyle::SetDefaultColorIndex(colormap->GetBlackColor());
 }
 
@@ -75,6 +81,7 @@ JXFontManager::~JXFontManager()
 		FontInfo info = itsFontList->GetElement(i);
 		delete info.name;
 #ifdef _J_USE_XFT
+		delete info.substitutes;
 		XftFontClose(*itsDisplay, info.xftfont);
 #else
 		XFreeFont(*itsDisplay, info.xfont);
@@ -767,6 +774,9 @@ JXFontManager::GetFontID
 
 	info.size  = size;
 	info.style = style;
+#ifdef _J_USE_XFT
+	info.substitutes = NULL;
+#endif
 
 	itsFontList->AppendElement(info);
 	return itsFontList->GetElementCount();
@@ -861,6 +871,159 @@ JXFontManager::GetResolution()
 
 	XftPatternDestroy(pattern);
 	return dpi;
+}
+
+/******************************************************************************
+ HasColorEmoji
+
+	Returns kJTrue if an emoji font in color is installed.
+
+ ******************************************************************************/
+
+JBoolean
+JXFontManager::HasColorEmoji()
+	const
+{
+	XftFont* font = JXSubstituteFonts::OpenColorFont(*itsDisplay, kJXDefaultFontSize);
+	if (font == NULL)
+		{
+		return kJFalse;
+		}
+
+	XftFontClose(*itsDisplay, font);
+	return kJTrue;
+}
+
+/******************************************************************************
+ SetEmojiStyle
+
+	textFn is used by kTextEmoji, and for characters that no font has.
+
+ ******************************************************************************/
+
+void
+JXFontManager::SetEmojiStyle
+	(
+	const JXSubstituteFonts::EmojiStyle	style,
+	const JXSubstituteFonts::TextFn		textFn
+	)
+	const
+{
+	JXFontManager* me  = const_cast<JXFontManager*>(this);
+	me->itsEmojiStyle  = style;
+	me->itsEmojiTextFn = textFn;
+}
+
+/******************************************************************************
+ SetPrinting (virtual)
+
+ ******************************************************************************/
+
+void
+JXFontManager::SetPrinting
+	(
+	const JBoolean printing
+	)
+	const
+{
+	JXFontManager* me   = const_cast<JXFontManager*>(this);
+	me->itsPrintingFlag = printing;
+}
+
+/******************************************************************************
+ GetPrintText (virtual)
+
+ ******************************************************************************/
+
+JString16
+JXFontManager::GetPrintText
+	(
+	const JString16& str
+	)
+	const
+{
+	JString16 text;
+	text.FromUTF8(JXSubstituteFonts::GetPrintText(str.GetCString(), str.GetLength(),
+												  itsEmojiTextFn));
+	return text;
+}
+
+/******************************************************************************
+ SubstituteString
+
+	If the string may need characters that the font does not have, draws it
+	(unless draw is NULL), returns its width and kJTrue.
+
+ ******************************************************************************/
+
+JBoolean
+JXFontManager::SubstituteString
+	(
+	XftDraw*			draw,
+	const XftColor*		color,
+	const JFontID		fontID,
+	const JCoordinate	x,
+	const JCoordinate	y,
+	const JCharacter*	str,
+	const JSize			charCount,
+	JSize*				width
+	)
+	const
+{
+	JIndex i = 0;
+	while (i < charCount && !(str[i] & 0x80))
+		{
+		i++;
+		}
+	if (i == charCount)
+		{
+		return kJFalse;
+		}
+
+	JString16 utf16;
+	utf16.FromUTF8(JString(str, charCount));
+	return SubstituteString16(draw, color, fontID, x, y,
+							  utf16.GetCString(), utf16.GetLength(), width);
+}
+
+/******************************************************************************
+ SubstituteString16
+
+ ******************************************************************************/
+
+JBoolean
+JXFontManager::SubstituteString16
+	(
+	XftDraw*			draw,
+	const XftColor*		color,
+	const JFontID		fontID,
+	const JCoordinate	x,
+	const JCoordinate	y,
+	const JCharacter16*	str,
+	const JSize			charCount,
+	JSize*				width
+	)
+	const
+{
+	if (!JXSubstituteFonts::IsRequired16(str, charCount))
+		{
+		return kJFalse;
+		}
+
+	FontInfo info = itsFontList->GetElement(fontID);
+	if (info.substitutes == NULL)
+		{
+		info.substitutes =
+			new JXSubstituteFonts(*itsDisplay, info.xftfont, *(info.name),
+								  info.size, info.style);
+		assert( info.substitutes != NULL );
+		itsFontList->SetElement(fontID, info);
+		}
+
+	*width = info.substitutes->DrawString16(draw, color, x, y, str, charCount,
+											itsPrintingFlag ? JXSubstituteFonts::kPrintText : itsEmojiStyle,
+											itsEmojiTextFn);
+	return kJTrue;
 }
 
 #endif
@@ -1243,6 +1406,12 @@ JXFontManager::GetCharWidth16
 	const
 {
 #ifdef _J_USE_XFT
+	JSize width;
+	if (SubstituteString16(NULL, NULL, fontID, 0, 0, &c, 1, &width))
+		{
+		return width;
+		}
+
 	XftFont* xftfont = GetXftFont(fontID);
 	XGlyphInfo extents;
 	unsigned short test = 0x00FF;
@@ -1280,6 +1449,12 @@ JXFontManager::GetStringWidth
 	const
 {
 #ifdef _J_USE_XFT
+	JSize width;
+	if (SubstituteString(NULL, NULL, fontID, 0, 0, str, charCount, &width))
+		{
+		return width;
+		}
+
 	XftFont* xftfont = GetXftFont(fontID);
 	XGlyphInfo extents;
 	//XftTextExtents8(*itsDisplay, xftfont, (XftChar8*)str, charCount, &extents);
@@ -1326,6 +1501,12 @@ JXFontManager::GetStringWidth16
 	const
 {
 #ifdef _J_USE_XFT
+	JSize width;
+	if (SubstituteString16(NULL, NULL, fontID, 0, 0, str, charCount, &width))
+		{
+		return width;
+		}
+
 	XftFont* xftfont = GetXftFont(fontID);
 	XGlyphInfo extents;
 	unsigned short test = 0x00FF;

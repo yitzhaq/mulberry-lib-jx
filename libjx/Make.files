@@ -214,6 +214,7 @@
 .cpp ./code/JXImageMask
 .cpp ./code/JXImagePainter
 .cpp ./code/JXFontManager
+.cpp ./code/JXSubstituteFonts
 .cpp ./code/JXGetCurrFontMgr
 .cpp ./code/JXColormap
 .cpp ./code/JXGetCurrColormap

@@ -108,6 +108,11 @@ public:
 	static JBoolean	ExtractCharacterSet(const JCharacter* origName,
 										JString* fontName, JString* charSet);
 
+	// JPSPrinter can only draw characters of iso-8859-1
+
+	virtual void		SetPrinting(const JBoolean printing) const;
+	virtual JString16	GetPrintText(const JString16& str) const;
+
 private:
 
 	// not allowed

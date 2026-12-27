@@ -651,7 +651,12 @@ JXGC::DrawString
 	XftColorAllocValue(*GetDisplay(), GetDisplay()->GetDefaultVisual(), *GetColormap(), &xr_color, &xftColor);
 
 #ifdef _J_USE_UTF8_STRINGS
-	XftDrawStringUtf8(GetXftDraw(), &xftColor, itsXftFont, origX, y, (FcChar8*) str, ::strlen(str));
+	JSize width;
+	if (!(itsDisplay->GetXFontManager())->SubstituteString(
+			GetXftDraw(), &xftColor, itsLastFont, origX, y, str, ::strlen(str), &width))
+		{
+		XftDrawStringUtf8(GetXftDraw(), &xftColor, itsXftFont, origX, y, (FcChar8*) str, ::strlen(str));
+		}
 #else
 	XftDrawString8(GetXftDraw(), &xftColor, itsXftFont, origX, y, (FcChar8*) str, ::strlen(str));
 #endif
@@ -718,9 +723,14 @@ JXGC::DrawString16
 	xr_color.alpha = 0xFFFF;
 	XftColorAllocValue(*GetDisplay(), GetDisplay()->GetDefaultVisual(), *GetColormap(), &xr_color, &xftColor);
 
-	unsigned short test = 0x00FF;
-	bool bigE = ((const char*)&test)[0] == 0x00;
-	XftDrawStringUtf16(GetXftDraw(), &xftColor, itsXftFont, origX, y, (FcChar8*) str, bigE ? FcEndianBig : FcEndianLittle, strlen16(str) * sizeof(JCharacter16));
+	JSize width;
+	if (!(itsDisplay->GetXFontManager())->SubstituteString16(
+			GetXftDraw(), &xftColor, itsLastFont, origX, y, str, strlen16(str), &width))
+		{
+		unsigned short test = 0x00FF;
+		bool bigE = ((const char*)&test)[0] == 0x00;
+		XftDrawStringUtf16(GetXftDraw(), &xftColor, itsXftFont, origX, y, (FcChar8*) str, bigE ? FcEndianBig : FcEndianLittle, strlen16(str) * sizeof(JCharacter16));
+		}
 	
 	XftColorFree(*GetDisplay(), GetDisplay()->GetDefaultVisual(), *GetColormap(), &xftColor);
 #else

@@ -362,9 +362,10 @@ JPSPrinterBase::PSString
 {
 #ifdef _J_USE_UTF8_STRINGS
 	// Need to convert utf-8 to iso-8859-1
+	const JCharacter* utf8 = str;
 	JString16 utf16;
-	utf16.FromUTF8(str);
-	JString iso = utf16.ToASCII();
+	utf16.FromUTF8(utf8);
+	JString iso = fontManager->GetPrintText(utf16).ToASCII();
 	str = iso.GetCString();
 #endif
 
@@ -438,7 +439,11 @@ JPSPrinterBase::PSString
 
 	// add the rest of the styles
 
+#ifdef _J_USE_UTF8_STRINGS
+	const JSize strWidth = fontManager->GetStringWidth(fontID, fontSize, fontStyle, utf8);
+#else
 	const JSize strWidth = fontManager->GetStringWidth(fontID, fontSize, fontStyle, str);
+#endif
 
 	if (fontStyle.underlineCount > 0)
 		{

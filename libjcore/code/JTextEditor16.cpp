@@ -5831,6 +5831,7 @@ JTextEditor16::Print
 		itsIsPrintingFlag = kJFalse;
 		return;
 		}
+	TEGetFontManager()->SetPrinting(kJTrue);
 
 	const JCoordinate headerHeight = GetPrintHeaderHeight(p);
 	const JCoordinate footerHeight = GetPrintFooterHeight(p);
@@ -5891,6 +5892,7 @@ JTextEditor16::Print
 		}
 
 	itsIsPrintingFlag = kJFalse;
+	TEGetFontManager()->SetPrinting(kJFalse);
 
 	// restore the original state and width
 

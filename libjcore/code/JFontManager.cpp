@@ -249,6 +249,39 @@ JFontManager::CombineNameAndCharacterSet
 }
 
 /******************************************************************************
+ SetPrinting (virtual)
+
+	While printing, the widths of strings must be those of GetPrintText().
+
+ ******************************************************************************/
+
+void
+JFontManager::SetPrinting
+	(
+	const JBoolean printing
+	)
+	const
+{
+}
+
+/******************************************************************************
+ GetPrintText (virtual)
+
+	Derived classes can replace the characters that JPSPrinter cannot draw.
+
+ ******************************************************************************/
+
+JString16
+JFontManager::GetPrintText
+	(
+	const JString16& str
+	)
+	const
+{
+	return str;
+}
+
+/******************************************************************************
  ExtractCharacterSet (static)
 
 	Returns kJTrue if *charSet is not empty.

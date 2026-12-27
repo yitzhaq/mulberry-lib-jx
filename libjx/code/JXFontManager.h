@@ -18,7 +18,7 @@
 #include <JArray.h>
 #include <X11/Xlib.h>
 #ifdef _J_USE_XFT
-#include <X11/Xft/Xft.h>
+#include <JXSubstituteFonts.h>
 #endif
 
 class JString;
@@ -75,6 +75,24 @@ public:
 #ifdef _J_USE_XFT
 	XftFont*		GetXftFont(const JFontID id) const;
 	JFloat			GetResolution() const;
+
+	virtual void		SetPrinting(const JBoolean printing) const;
+	virtual JString16	GetPrintText(const JString16& str) const;
+
+	JBoolean		HasColorEmoji() const;
+	void			SetEmojiStyle(const JXSubstituteFonts::EmojiStyle style,
+								  const JXSubstituteFonts::TextFn textFn) const;
+
+	JBoolean		SubstituteString(XftDraw* draw, const XftColor* color,
+									 const JFontID fontID,
+									 const JCoordinate x, const JCoordinate y,
+									 const JCharacter* str, const JSize charCount,
+									 JSize* width) const;
+	JBoolean		SubstituteString16(XftDraw* draw, const XftColor* color,
+									   const JFontID fontID,
+									   const JCoordinate x, const JCoordinate y,
+									   const JCharacter16* str, const JSize charCount,
+									   JSize* width) const;
 #else
 	XFontStruct*	GetXFontInfo(const JFontID id) const;
 #endif
@@ -88,6 +106,7 @@ private:
 		JFontStyle		style;
 #ifdef _J_USE_XFT
 		XftFont*		xftfont;
+		JXSubstituteFonts*	substitutes;	// NULL until required
 #else
 		XFontStruct*	xfont;
 #endif
@@ -101,6 +120,12 @@ private:
 
 	JPtrArray<JString>*	itsAllFontNames;	// can be NULL
 	JPtrArray<JString>*	itsMonoFontNames;	// can be NULL
+
+#ifdef _J_USE_XFT
+	JXSubstituteFonts::EmojiStyle	itsEmojiStyle;
+	JXSubstituteFonts::TextFn		itsEmojiTextFn;	// can be NULL
+	JBoolean						itsPrintingFlag;
+#endif
 
 private:
 
