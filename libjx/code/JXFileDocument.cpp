@@ -858,13 +858,15 @@ JXFileDocument::WriteFile
 		{
 		WriteTextFile(output, safetySave);
 
+		// close first, because the last data is only written then
+
+		output.close();
 		if (output.good())
 			{
 			return JNoError();
 			}
 		else
 			{
-			output.close();
 			JRemoveFile(fullName);
 			return WriteFailed();
 			}
