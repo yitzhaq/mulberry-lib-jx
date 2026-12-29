@@ -609,10 +609,11 @@ struct DiscardEventInfo
 {
 	JXDisplay*	display;
 	Window*		eventWindow;	// pass to GetNextWindowEvent()
+	JBoolean	keepKeys;		// leave keyboard events for later
 
-	DiscardEventInfo(JXDisplay* d, Window* w)
+	DiscardEventInfo(JXDisplay* d, Window* w, const JBoolean k = kJFalse)
 		:
-		display(d), eventWindow(w)
+		display(d), eventWindow(w), keepKeys(k)
 		{ };
 };
 
@@ -789,7 +790,8 @@ JXApplication::HandleOneEventForWindow
 JBoolean
 JXApplication::HandleOneBusyEvent
 	(
-	const JBoolean	origAllowSleep
+	const JBoolean	origAllowSleep,
+	const JBoolean	keepKeys
 	)
 {
 	itsHadBlockingWindowFlag = kJFalse;
@@ -815,7 +817,7 @@ JXApplication::HandleOneBusyEvent
 
 			// discard mouse and keyboard events
 
-			DiscardEventInfo discardInfo(display, NULL);
+			DiscardEventInfo discardInfo(display, NULL, keepKeys);
 			while (XCheckIfEvent(*display, &xEvent, DiscardNextEvent,
 								 reinterpret_cast<char*>(&discardInfo)))
 				{
@@ -944,6 +946,10 @@ JXApplication::DiscardNextEvent
 
 	if (info->eventWindow != NULL &&
 		GetNextWindowEvent(display, event, reinterpret_cast<char*>(info->eventWindow)))
+		{
+		return False;
+		}
+	else if (info->keepKeys && (event->type == KeyPress || event->type == KeyRelease))
 		{
 		return False;
 		}

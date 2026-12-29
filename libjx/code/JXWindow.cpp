@@ -3385,6 +3385,9 @@ JXWindow::HandleKeyPress
 	If the user holds down a key, we don't want to accumulate a backlog of
 	KeyPress,KeyRelease events.
 
+	A repeat has KeyRelease and KeyPress at the same time.  Anything else is
+	the user pressing the key again.
+
  ******************************************************************************/
 
 void
@@ -3408,20 +3411,33 @@ JXWindow::TossKeyRepeatEvents
 		return;
 		}
 
-	XEvent xEvent;
+	XEvent releaseEvent, xEvent;
 	while (XPending(*itsDisplay) > 0)
 		{
-		XPeekEvent(*itsDisplay, &xEvent);
-		if ((xEvent.type == KeyPress || xEvent.type == KeyRelease) &&
-			xEvent.xkey.keycode == keycode &&
-			xEvent.xkey.state   == state)
-			{
-			XNextEvent(*itsDisplay, &xEvent);
-			}
-		else
+		XPeekEvent(*itsDisplay, &releaseEvent);
+		if (releaseEvent.type != KeyRelease ||
+			releaseEvent.xkey.keycode != keycode ||
+			releaseEvent.xkey.state   != state)
 			{
 			break;
 			}
+		XNextEvent(*itsDisplay, &releaseEvent);
+
+		if (XPending(*itsDisplay) > 0)
+			{
+			XPeekEvent(*itsDisplay, &xEvent);
+			if (xEvent.type == KeyPress &&
+				xEvent.xkey.keycode == keycode &&
+				xEvent.xkey.state   == state &&
+				xEvent.xkey.time    == releaseEvent.xkey.time)
+				{
+				XNextEvent(*itsDisplay, &xEvent);
+				continue;
+				}
+			}
+
+		XPutBackEvent(*itsDisplay, &releaseEvent);
+		break;
 		}
 }
 

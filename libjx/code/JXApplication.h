@@ -101,7 +101,8 @@ public:
 	JBoolean	HandleOneEventForWindow(JXWindow* window,
 										const JBoolean allowSleep = kJTrue,
 										const JBoolean do_tasks = kJTrue);
-	JBoolean	HandleOneBusyEvent(const JBoolean allowSleep = kJTrue);
+	JBoolean	HandleOneBusyEvent(const JBoolean allowSleep = kJTrue,
+									const JBoolean keepKeys = kJFalse);
 
 	// required by JXInitGlobals()
 
