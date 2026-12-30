@@ -179,7 +179,7 @@ JXSelectionManager::GetAvailableTypes
 						   &itemCount, &remainingBytes, &data);
 
 		if (actualType == XA_ATOM &&
-			actualFormat/8 == sizeof(Atom) && remainingBytes == 0)
+			actualFormat == 32 && remainingBytes == 0)
 			{
 			Atom* atomData = reinterpret_cast<Atom*>(data);
 			for (JIndex i=1; i<=itemCount; i++)
