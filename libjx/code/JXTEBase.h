@@ -301,6 +301,9 @@ private:
 	void	HandleSearchReplaceCmd(const CmdIndex cmd);
 
 protected:	// CD need access to these to implement special clipboard behaviour
+	JBoolean	itsUseCommandClipboardFlag;	// kJTrue => Cut(), Copy(), Paste() caused by key or menu
+
+	Atom		GetClipboardAtom() const;
 	JBoolean	GetAvailDataTypes(const JArray<Atom>& typeList,
 								  JBoolean* canGetStyledText,
 								  JBoolean* canGetText, Atom* textType) const;

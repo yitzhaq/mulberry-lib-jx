@@ -1346,7 +1346,7 @@ JXFileListTable::CopySelectedFileNames()
 		JXTextSelection* data = new JXTextSelection(GetDisplay(), list);
 		assert( data != NULL );
 
-		(GetSelectionManager())->SetData(kJXClipboardName, data);
+		(GetSelectionManager())->SetData((GetSelectionManager())->GetGnomeClipboardName(), data);
 		}
 }
 

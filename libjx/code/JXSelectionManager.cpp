@@ -150,18 +150,6 @@ JXSelectionManager::GetAvailableTypes
 		return kJTrue;
 		}
 
-	// SetData() stores clipboard data under PRIMARY and auto-claims CLIPBOARD.
-	// If we own CLIPBOARD but data is stored under PRIMARY, return that data
-	// directly to avoid a deadlocked RequestData round-trip to ourselves.
-
-	if (selectionName == itsGnomeClipboardName &&
-		XGetSelectionOwner(*itsDisplay, itsGnomeClipboardName) == itsDataWindow &&
-		GetData(kJXClipboardName, time, &data))
-		{
-		*typeList = data->GetTypeList();
-		return kJTrue;
-		}
-
 	// We have to go via the X server.
 
 	typeList->RemoveAll();
@@ -247,10 +235,7 @@ JXSelectionManager::GetData
 
 	JXSelectionData* localData = NULL;
 	JSize bitsPerBlock;
-	if (GetData(selectionName, time, &localData) ||
-		(selectionName == itsGnomeClipboardName &&
-		 XGetSelectionOwner(*itsDisplay, itsGnomeClipboardName) == itsDataWindow &&
-		 GetData(kJXClipboardName, time, &localData)))
+	if (GetData(selectionName, time, &localData))
 		{
 		if (localData->Convert(requestType, returnType,
 							   data, dataLength, &bitsPerBlock))
@@ -480,13 +465,6 @@ JXSelectionManager::HandleSelectionRequest
 		dndMgr->IsLastFakePasteTime(selReqEvent.time))
 		{
 		selectionName = dndMgr->GetDNDSelectionName();
-		}
-
-	// allow Gnome apps to paste via menu item
-
-	if (selectionName == itsGnomeClipboardName)
-		{
-		selectionName = kJXClipboardName;
 		}
 
 	JXSelectionData* selData = NULL;
@@ -1138,13 +1116,6 @@ JXSelectionManager::SetData
 		cout << XGetAtomName(*itsDisplay, selectionName);
 		cout << ", time=" << lastEventTime << endl;
 		#endif
-
-		// allow Gnome apps to paste via menu item
-
-		if (selectionName == kJXClipboardName)
-			{
-			XSetSelectionOwner(*itsDisplay, itsGnomeClipboardName, itsDataWindow, lastEventTime);
-			}
 
 		data->SetSelectionInfo(selectionName, lastEventTime);
 		itsDataList->Append(data);

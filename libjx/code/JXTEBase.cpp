@@ -330,6 +330,8 @@ JXTEBase::JXTEBase
 	itsDNDDragInfo    = NULL;
 	itsDNDDropInfo    = NULL;
 
+	itsUseCommandClipboardFlag = kJFalse;
+
 	itsBlinkTask = new JXTEBlinkCaretTask(this);
 	assert( itsBlinkTask != NULL );
 	TECaretShouldBlink(kJTrue);
@@ -1102,20 +1104,26 @@ JXTEBase::HandleKeyPress
 			 (((key == 'x' || key == 'X') && !controlOn &&  metaOn && !shiftOn) ||
 			  (key == JXCtrl('X')         &&  controlOn && !metaOn && !shiftOn)))
 		{
+		itsUseCommandClipboardFlag = kJTrue;
 		Cut();
+		itsUseCommandClipboardFlag = kJFalse;
 		processed = kJTrue;
 		}
 	else if (((key == 'c' || key == 'C') && !controlOn &&  metaOn && !shiftOn) ||
 			 (key == JXCtrl('C')         &&  controlOn && !metaOn && !shiftOn))
 		{
+		itsUseCommandClipboardFlag = kJTrue;
 		Copy();
+		itsUseCommandClipboardFlag = kJFalse;
 		processed = kJTrue;
 		}
 	else if (type == kFullEditor &&
 			 (((key == 'v' || key == 'V') && !controlOn &&  metaOn && !shiftOn) ||
 			  (key == JXCtrl('V')         &&  controlOn && !metaOn && !shiftOn)))
 		{
+		itsUseCommandClipboardFlag = kJTrue;
 		Paste();
+		itsUseCommandClipboardFlag = kJFalse;
 		processed = kJTrue;
 		}
 	else if (((key == 'a' || key == 'A') && !controlOn &&  metaOn && !shiftOn) ||
@@ -1558,6 +1566,21 @@ JXTEBase::TESetVertScrollStep
 }
 
 /******************************************************************************
+ GetClipboardAtom (protected)
+
+	What is selected is only available to the middle mouse button.
+
+ ******************************************************************************/
+
+Atom
+JXTEBase::GetClipboardAtom()
+	const
+{
+	return (itsUseCommandClipboardFlag ?
+			(GetSelectionManager())->GetGnomeClipboardName() : kJXClipboardName);
+}
+
+/******************************************************************************
  TEClipboardChanged (virtual protected)
 
  ******************************************************************************/
@@ -1579,7 +1602,7 @@ JXTEBase::TEClipboardChanged()
 		JXTextSelection* data = new JXTextSelection(GetDisplay(), text, GetColormap(), style);
 		assert( data != NULL );
 
-		if (!(GetSelectionManager())->SetData(kJXClipboardName, data))
+		if (!(GetSelectionManager())->SetData(GetClipboardAtom(), data))
 			{
 			(JGetUserNotification())->ReportError("Unable to copy to the X Clipboard.");
 			}
@@ -1615,7 +1638,7 @@ JXTEBase::TEGetExternalClipboard
 	)
 	const
 {
-	const JError err = GetSelectionData(kJXClipboardName, CurrentTime, text, style);
+	const JError err = GetSelectionData(GetClipboardAtom(), CurrentTime, text, style);
 	if (err.OK())
 		{
 		return kJTrue;
@@ -2324,15 +2347,21 @@ JXTEBase::HandleEditMenu
 
 	else if (cmd == kCutCmd)
 		{
+		itsUseCommandClipboardFlag = kJTrue;
 		Cut();
+		itsUseCommandClipboardFlag = kJFalse;
 		}
 	else if (cmd == kCopyCmd)
 		{
+		itsUseCommandClipboardFlag = kJTrue;
 		Copy();
+		itsUseCommandClipboardFlag = kJFalse;
 		}
 	else if (cmd == kPasteCmd)
 		{
+		itsUseCommandClipboardFlag = kJTrue;
 		Paste();
+		itsUseCommandClipboardFlag = kJFalse;
 		}
 	else if (cmd == kDeleteSelCmd)
 		{

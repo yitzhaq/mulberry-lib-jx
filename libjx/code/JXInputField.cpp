@@ -476,7 +476,9 @@ JXInputField::HandleKeyPress
 
 	if (key == JXCtrl('K') && modifiers.control() && HasSelection())
 		{
+		itsUseCommandClipboardFlag = kJTrue;
 		Cut();
+		itsUseCommandClipboardFlag = kJFalse;
 		}
 	else if (key == JXCtrl('K') && modifiers.control())
 		{
@@ -484,7 +486,9 @@ JXInputField::HandleKeyPress
 		const JBoolean ok = GetCaretLocation(&i);
 		assert( ok );
 		SetSelection(i, GetTextLength());
+		itsUseCommandClipboardFlag = kJTrue;
 		Cut();
+		itsUseCommandClipboardFlag = kJFalse;
 		}
 
 	else
