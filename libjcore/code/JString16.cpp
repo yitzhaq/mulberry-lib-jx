@@ -403,7 +403,7 @@ JString16::FromASCII(const JCharacter* ascii)
 	wchar_t wc = 0;
 	while(*p)
 	{
-		JCharacter16 c = *p++;
+		JCharacter16 c = static_cast<unsigned char>(*p++);
 #if __BYTE_ORDER == __BIG_ENDIAN
 		sout.put((c & 0xFF00) >> 8);
 		sout.put(c & 0x00FF);
